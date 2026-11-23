@@ -74,7 +74,7 @@
 <text xml:space="preserve" text-anchor="middle" x="411" y="-460.2" font-family="sans-serif" font-size="14.00">Job 4: secret_of_nimh</text>
 <text xml:space="preserve" text-anchor="middle" x="411" y="-440.7" font-family="sans-serif" font-size="14.00">images/nimh.bin</text>
 <text xml:space="preserve" text-anchor="middle" x="411" y="-421.2" font-family="sans-serif" font-size="14.00">Script: stimulus/nimh_resume.event</text>
-<text xml:space="preserve" text-anchor="middle" x="411" y="-401.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 1311</text>
+<text xml:space="preserve" text-anchor="middle" x="411" y="-401.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 1381</text>
 <text xml:space="preserve" text-anchor="middle" x="411" y="-382.2" font-family="sans-serif" font-size="14.00">complete</text>
 </g>
 <!-- job0&#45;&gt;job4 -->
@@ -198,67 +198,66 @@
 <!-- job10 -->
 <g id="node11" class="node">
 <title>job10</title>
-<path fill="#fecaca" stroke="black" d="M932.62,-602.25C932.62,-602.25 662.38,-602.25 662.38,-602.25 656.38,-602.25 650.38,-596.25 650.38,-590.25 650.38,-590.25 650.38,-489.25 650.38,-489.25 650.38,-483.25 656.38,-477.25 662.38,-477.25 662.38,-477.25 932.62,-477.25 932.62,-477.25 938.62,-477.25 944.62,-483.25 944.62,-489.25 944.62,-489.25 944.62,-590.25 944.62,-590.25 944.62,-596.25 938.62,-602.25 932.62,-602.25"/>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-584.95" font-family="sans-serif" font-size="14.00">Job 10: addams_family_crazypause</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-565.45" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-545.95" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_crazypause.event</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-526.45" font-family="sans-serif" font-size="14.00">scripted quit at frame 1104</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-506.95" font-family="sans-serif" font-size="14.00">failed</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-487.45" font-family="sans-serif" font-size="14.00">timecnt 1515 too large</text>
+<path fill="#bbf7d0" stroke="black" d="M932.62,-601.5C932.62,-601.5 662.38,-601.5 662.38,-601.5 656.38,-601.5 650.38,-595.5 650.38,-589.5 650.38,-589.5 650.38,-508 650.38,-508 650.38,-502 656.38,-496 662.38,-496 662.38,-496 932.62,-496 932.62,-496 938.62,-496 944.62,-502 944.62,-508 944.62,-508 944.62,-589.5 944.62,-589.5 944.62,-595.5 938.62,-601.5 932.62,-601.5"/>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-584.2" font-family="sans-serif" font-size="14.00">Job 10: addams_family_crazypause</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-564.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-545.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_crazypause.event</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-525.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 1104</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-506.2" font-family="sans-serif" font-size="14.00">complete</text>
 </g>
 <!-- job2&#45;&gt;job10 -->
 <g id="edge10" class="edge">
 <title>job2&#45;&gt;job10</title>
-<path fill="none" stroke="black" d="M531.81,-631.31C565.91,-619.51 603.58,-606.48 639.54,-594.04"/>
-<polygon fill="black" stroke="black" points="640.39,-597.45 648.7,-590.88 638.1,-590.84 640.39,-597.45"/>
+<path fill="none" stroke="black" d="M531.81,-634.11C565.91,-623.11 603.58,-610.97 639.54,-599.37"/>
+<polygon fill="black" stroke="black" points="640.25,-602.82 648.69,-596.42 638.1,-596.16 640.25,-602.82"/>
 </g>
 <!-- job11 -->
 <g id="node12" class="node">
 <title>job11</title>
-<path fill="#bbf7d0" stroke="black" d="M940.5,-459.5C940.5,-459.5 654.5,-459.5 654.5,-459.5 648.5,-459.5 642.5,-453.5 642.5,-447.5 642.5,-447.5 642.5,-366 642.5,-366 642.5,-360 648.5,-354 654.5,-354 654.5,-354 940.5,-354 940.5,-354 946.5,-354 952.5,-360 952.5,-366 952.5,-366 952.5,-447.5 952.5,-447.5 952.5,-453.5 946.5,-459.5 940.5,-459.5"/>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-442.2" font-family="sans-serif" font-size="14.00">Job 11: addams_family_slowmotion_reached</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-422.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-403.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_slowmotion.event</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-383.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 699, save at frame 357</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-364.2" font-family="sans-serif" font-size="14.00">complete</text>
+<path fill="#bbf7d0" stroke="black" d="M940.5,-477.5C940.5,-477.5 654.5,-477.5 654.5,-477.5 648.5,-477.5 642.5,-471.5 642.5,-465.5 642.5,-465.5 642.5,-384 642.5,-384 642.5,-378 648.5,-372 654.5,-372 654.5,-372 940.5,-372 940.5,-372 946.5,-372 952.5,-378 952.5,-384 952.5,-384 952.5,-465.5 952.5,-465.5 952.5,-471.5 946.5,-477.5 940.5,-477.5"/>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-460.2" font-family="sans-serif" font-size="14.00">Job 11: addams_family_slowmotion_reached</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-440.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-421.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_slowmotion.event</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-401.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 699, save at frame 357</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-382.2" font-family="sans-serif" font-size="14.00">complete</text>
 </g>
 <!-- job2&#45;&gt;job11 -->
 <g id="edge11" class="edge">
 <title>job2&#45;&gt;job11</title>
-<path fill="none" stroke="black" d="M531.82,-646.55C551.07,-637.83 569.24,-626.22 583.25,-610.75 626.95,-562.49 575.29,-516.77 619.25,-468.75 623.52,-464.09 628.15,-459.78 633.07,-455.8"/>
-<polygon fill="black" stroke="black" points="635.09,-458.66 641.02,-449.87 630.91,-453.04 635.09,-458.66"/>
+<path fill="none" stroke="black" d="M531.83,-645.95C550.96,-637.3 569.09,-625.86 583.25,-610.75 622.49,-568.88 579.78,-528.41 619.25,-486.75 623.52,-482.24 628.14,-478.06 633.04,-474.18"/>
+<polygon fill="black" stroke="black" points="634.9,-477.15 640.9,-468.41 630.76,-471.5 634.9,-477.15"/>
 </g>
 <!-- job12 -->
 <g id="node13" class="node">
 <title>job12</title>
-<path fill="#bbf7d0" stroke="black" d="M1342.75,-521.5C1342.75,-521.5 1023.75,-521.5 1023.75,-521.5 1017.75,-521.5 1011.75,-515.5 1011.75,-509.5 1011.75,-509.5 1011.75,-428 1011.75,-428 1011.75,-422 1017.75,-416 1023.75,-416 1023.75,-416 1342.75,-416 1342.75,-416 1348.75,-416 1354.75,-422 1354.75,-428 1354.75,-428 1354.75,-509.5 1354.75,-509.5 1354.75,-515.5 1348.75,-521.5 1342.75,-521.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-504.2" font-family="sans-serif" font-size="14.00">Job 12: addams_family_resume_from_slow_motion</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-484.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-465.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_slowmotion.event</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-445.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 699</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-426.2" font-family="sans-serif" font-size="14.00">complete</text>
+<path fill="#bbf7d0" stroke="black" d="M1342.75,-539.5C1342.75,-539.5 1023.75,-539.5 1023.75,-539.5 1017.75,-539.5 1011.75,-533.5 1011.75,-527.5 1011.75,-527.5 1011.75,-446 1011.75,-446 1011.75,-440 1017.75,-434 1023.75,-434 1023.75,-434 1342.75,-434 1342.75,-434 1348.75,-434 1354.75,-440 1354.75,-446 1354.75,-446 1354.75,-527.5 1354.75,-527.5 1354.75,-533.5 1348.75,-539.5 1342.75,-539.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-522.2" font-family="sans-serif" font-size="14.00">Job 12: addams_family_resume_from_slow_motion</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-502.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-483.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_slowmotion.event</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-463.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 699</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-444.2" font-family="sans-serif" font-size="14.00">complete</text>
 </g>
 <!-- job11&#45;&gt;job12 -->
 <g id="edge12" class="edge">
 <title>job11&#45;&gt;job12</title>
-<path fill="none" stroke="black" d="M952.93,-431.7C968.58,-434.23 984.58,-436.81 1000.48,-439.38"/>
-<polygon fill="black" stroke="black" points="999.55,-442.78 1009.98,-440.92 1000.67,-435.87 999.55,-442.78"/>
+<path fill="none" stroke="black" d="M952.93,-449.7C968.58,-452.23 984.58,-454.81 1000.48,-457.38"/>
+<polygon fill="black" stroke="black" points="999.55,-460.78 1009.98,-458.92 1000.67,-453.87 999.55,-460.78"/>
 </g>
 <!-- job13 -->
 <g id="node14" class="node">
 <title>job13</title>
-<path fill="#bbf7d0" stroke="black" d="M1340.5,-397.5C1340.5,-397.5 1026,-397.5 1026,-397.5 1020,-397.5 1014,-391.5 1014,-385.5 1014,-385.5 1014,-304 1014,-304 1014,-298 1020,-292 1026,-292 1026,-292 1340.5,-292 1340.5,-292 1346.5,-292 1352.5,-298 1352.5,-304 1352.5,-304 1352.5,-385.5 1352.5,-385.5 1352.5,-391.5 1346.5,-397.5 1340.5,-397.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-380.2" font-family="sans-serif" font-size="14.00">Job 13: addams_family_freeze_frame_and_resume</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-360.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-341.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_freeze.event</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-321.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 563</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-302.2" font-family="sans-serif" font-size="14.00">complete</text>
+<path fill="#bbf7d0" stroke="black" d="M1340.5,-415.5C1340.5,-415.5 1026,-415.5 1026,-415.5 1020,-415.5 1014,-409.5 1014,-403.5 1014,-403.5 1014,-322 1014,-322 1014,-316 1020,-310 1026,-310 1026,-310 1340.5,-310 1340.5,-310 1346.5,-310 1352.5,-316 1352.5,-322 1352.5,-322 1352.5,-403.5 1352.5,-403.5 1352.5,-409.5 1346.5,-415.5 1340.5,-415.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-398.2" font-family="sans-serif" font-size="14.00">Job 13: addams_family_freeze_frame_and_resume</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-378.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-359.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_freeze.event</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-339.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 563</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-320.2" font-family="sans-serif" font-size="14.00">complete</text>
 </g>
 <!-- job11&#45;&gt;job13 -->
 <g id="edge13" class="edge">
 <title>job11&#45;&gt;job13</title>
-<path fill="none" stroke="black" d="M952.93,-381.8C969.33,-379.15 986.11,-376.44 1002.77,-373.75"/>
-<polygon fill="black" stroke="black" points="1002.88,-377.28 1012.19,-372.22 1001.76,-370.36 1002.88,-377.28"/>
+<path fill="none" stroke="black" d="M952.93,-399.8C969.33,-397.15 986.11,-394.44 1002.77,-391.75"/>
+<polygon fill="black" stroke="black" points="1002.88,-395.28 1012.19,-390.22 1001.76,-388.36 1002.88,-395.28"/>
 </g>
 </g>
 </svg>
