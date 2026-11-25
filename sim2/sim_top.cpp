@@ -1329,9 +1329,36 @@ class CDi {
 #endif
     }
 
+    // Emulated SDRAM has no data decay. But check here, whether we are following
+    // the requirements from AllianceMemory_512M_SDRAM_Bdie_AS4C32M16SB_7TXN_6T-1826888.pdf
+    // 8192 refresh cycles/64ms
+    uint32_t refresh_window_cnt = 0;
+    uint32_t refresh_request_cnt = 0;
+    void CheckSdramRefresh() {
+        static constexpr uint32_t kMinRefreshCyclePer64ms = 8192;
+        static constexpr uint32_t k30MhzTicksPer64Ms = 1920000;
+
+        bool auto_refresh_request = !dut.SDRAM_nRAS && !dut.SDRAM_nCAS && dut.SDRAM_nWE && dut.SDRAM_CKE;
+
+        if (auto_refresh_request)
+            refresh_request_cnt++;
+        refresh_window_cnt++;
+        if (refresh_window_cnt >= k30MhzTicksPer64Ms) {
+            printf("We had %d refreshes in the last 64ms\n", refresh_request_cnt);
+
+            // This must be satisfied at all costs
+            assert(refresh_request_cnt > kMinRefreshCyclePer64ms);
+
+            refresh_window_cnt = 0;
+            refresh_request_cnt = 0;
+        }
+    }
+
     void modelstep() {
         time30mhz++;
         clock30();
+
+        CheckSdramRefresh();
 
         // These are the hps_cd_sector_cache inputs, exported by the CDIC.
         // Check immediately after its clock edge so the one-cycle valid pulse

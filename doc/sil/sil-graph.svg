@@ -218,7 +218,7 @@
 <text xml:space="preserve" text-anchor="middle" x="797.5" y="-460.2" font-family="sans-serif" font-size="14.00">Job 11: addams_family_slowmotion_reached</text>
 <text xml:space="preserve" text-anchor="middle" x="797.5" y="-440.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
 <text xml:space="preserve" text-anchor="middle" x="797.5" y="-421.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_slowmotion.event</text>
-<text xml:space="preserve" text-anchor="middle" x="797.5" y="-401.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 699, save at frame 357</text>
+<text xml:space="preserve" text-anchor="middle" x="797.5" y="-401.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 704, save at frame 362</text>
 <text xml:space="preserve" text-anchor="middle" x="797.5" y="-382.2" font-family="sans-serif" font-size="14.00">complete</text>
 </g>
 <!-- job2&#45;&gt;job11 -->
@@ -234,7 +234,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1183.25" y="-522.2" font-family="sans-serif" font-size="14.00">Job 12: addams_family_resume_from_slow_motion</text>
 <text xml:space="preserve" text-anchor="middle" x="1183.25" y="-502.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
 <text xml:space="preserve" text-anchor="middle" x="1183.25" y="-483.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_slowmotion.event</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-463.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 699</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-463.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 704</text>
 <text xml:space="preserve" text-anchor="middle" x="1183.25" y="-444.2" font-family="sans-serif" font-size="14.00">complete</text>
 </g>
 <!-- job11&#45;&gt;job12 -->
@@ -250,7 +250,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1183.25" y="-398.2" font-family="sans-serif" font-size="14.00">Job 13: addams_family_freeze_frame_and_resume</text>
 <text xml:space="preserve" text-anchor="middle" x="1183.25" y="-378.7" font-family="sans-serif" font-size="14.00">images/addams.bin</text>
 <text xml:space="preserve" text-anchor="middle" x="1183.25" y="-359.2" font-family="sans-serif" font-size="14.00">Script: stimulus/addams_freeze.event</text>
-<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-339.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 563</text>
+<text xml:space="preserve" text-anchor="middle" x="1183.25" y="-339.7" font-family="sans-serif" font-size="14.00">scripted quit at frame 568</text>
 <text xml:space="preserve" text-anchor="middle" x="1183.25" y="-320.2" font-family="sans-serif" font-size="14.00">complete</text>
 </g>
 <!-- job11&#45;&gt;job13 -->

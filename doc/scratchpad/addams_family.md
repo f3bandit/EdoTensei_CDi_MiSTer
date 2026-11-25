@@ -1123,4 +1123,21 @@ to unlock it again. Still, the state is better.
 9481bac3 also seems to be fine.
 cfaacdc5 also seems to be fine. But that has failed before... So it seems that the crash is just very rare on MAME.
 
+### Measurements from real hardware
+
+With a pointing device emulator written in Python, which presses B1 with a random frequency between 15 Hz and 30 Hz,
+the issue can be replicated on a real 210/05 + VMPEG DVC when using the back port of the machine.
+
+But it takes a while. Here some statistics when running on 50 Hz video mode
+
+    03:06 minutes until hang on PBC and rainbow crash
+    01:40 minutes until freeze without PBC
+    02:03 minutes until hang on PBC and rainbow crash while the movie is pausing
+    00:18 minutes until hang on PBC and rainbow crash while the movie is running
+    08:06 minutes until freeze without PBC
+
+It should be noted that on a European player in 60 Hz mode, this issue is much harder to replicate
+
+    09:08 minutes until hang on PBC and rainbow crash while the movie is pausing
+
 

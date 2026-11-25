@@ -150,7 +150,6 @@ module mcd212 (
 
     wire cpu_sdram_access = (cs_ram || cs_rom_fused || dvc_ram_cs || dvc_rom_cs) && (cpu_uds || cpu_lds);
     wire sdram_refresh_request;
-    bit cpu_starve;
 
     typedef enum bit [3:0] {
         REFRESH,     // most important
@@ -176,7 +175,7 @@ module mcd212 (
 
     always_comb begin
         sdram_owner_next = CPU;
-        if (cpu_starve && cs_ram) sdram_owner_next = CPU_STARVE;
+        if (cpu_starve) sdram_owner_next = CPU_STARVE;
         if (file1_as) sdram_owner_next = FILE1;
         if (file0_as) sdram_owner_next = FILE0;
         if (ica1_as) sdram_owner_next = ICA_DCA1;
@@ -225,10 +224,27 @@ module mcd212 (
         status_register1.pa = fake_parity;
     end
 
+    bit [5:0] cpu_starve_load;
+    bit [5:0] cpu_starve_cnt;
+    wire cpu_starve = cpu_starve_cnt != 0 && !config_disable_cpu_starve;
+
+    wire [5:0] cpu_starve_video_ram[4];
+    wire [5:0] cpu_starve_dvc_ram[4];
+    wire [5:0] cpu_starve_dvc_rom[2];
+    wire [5:0] cpu_starve_sys_rom[2];
+
+    // Memory bandwidth matched against actual hardware using https://github.com/Slamy/CDi_cpu_benchmark
+    // RAM index: {cpu_write_strobe, vblank}; ROM index: vblank.
+    assign cpu_starve_video_ram = '{6'd12, 6'd16, 6'd0, 6'd0};
+    assign cpu_starve_dvc_ram   = '{6'd6, 6'd14, 6'd0, 6'd0};
+    assign cpu_starve_dvc_rom   = '{6'd6, 6'd17};
+    assign cpu_starve_sys_rom   = '{6'd6, 6'd17};
+
     always_comb begin
         cpu_dout = 0;
         sdram_burst = 0;
         sdram_refresh = 0;
+        cpu_starve_load = 0;
 
         // per default everything is acked but not SDRAM
         cpu_bus_ack = !cpu_sdram_access;
@@ -278,7 +294,7 @@ module mcd212 (
 
                     if (ica1_as) begin
                         sdram_addr[18:1] = ica1_adr[18:1];
-                        sdram_addr[19] = 1;  // TODO investigate
+                        sdram_addr[19] = 1;
                         sdram_rd = !sdram_busy && !sdram_busy_q;
                         sdram_burst = 1;
                     end
@@ -288,7 +304,7 @@ module mcd212 (
 
                     if (file1_as) begin
                         sdram_addr[18:1] = file1_adr[18:1];
-                        sdram_addr[19] = 1;  // TODO investigate
+                        sdram_addr[19] = 1;
                         sdram_rd = !sdram_busy && !sdram_busy_q;
                         sdram_burst = 1;
                     end
@@ -302,6 +318,7 @@ module mcd212 (
                             sdram_addr[0] = 1'b0;
                             sdram_rd = !sdram_busy && !sdram_busy_q;
                             sdram_wr = 1'b0;
+                            if (sdram_rd) cpu_starve_load = cpu_starve_sys_rom[vblank];
                         end else if (cs_ram) begin
                             // map 0x000000 to 0x000000
                             // map 0x200000 to 0x080000
@@ -310,6 +327,8 @@ module mcd212 (
                             sdram_word = (cpu_lds && cpu_uds) || !cpu_write_strobe;
                             sdram_rd = !cpu_write_strobe && !sdram_busy && !sdram_busy_q;
                             sdram_wr = cpu_write_strobe && !sdram_busy && !sdram_busy_q;
+                            if (sdram_rd || sdram_wr)
+                                cpu_starve_load = cpu_starve_video_ram[{cpu_write_strobe, vblank}];
                         end else if (dvc_ram_cs) begin
                             // map 0xd00000 to 0x100000
                             sdram_addr[24:1] = {1'b0, cpu_address[23:20] - 4'hc, cpu_address[19:1]};
@@ -317,6 +336,8 @@ module mcd212 (
                             sdram_word = (cpu_lds && cpu_uds) || !cpu_write_strobe;
                             sdram_rd = !cpu_write_strobe && !sdram_busy && !sdram_busy_q;
                             sdram_wr = cpu_write_strobe && !sdram_busy && !sdram_busy_q;
+                            if (sdram_rd || sdram_wr)
+                                cpu_starve_load = cpu_starve_dvc_ram[{cpu_write_strobe, vblank}];
                         end else if (dvc_rom_cs) begin
                             sdram_word = 1;
                             // map 0xe40000 to 0x0480000
@@ -325,6 +346,7 @@ module mcd212 (
                             sdram_addr[0] = 1'b0;
                             sdram_rd = !sdram_busy && !sdram_busy_q;
                             sdram_wr = 1'b0;
+                            if (sdram_rd) cpu_starve_load = cpu_starve_dvc_rom[vblank];
                         end
                     end
                 end
@@ -397,6 +419,8 @@ module mcd212 (
         end else begin
             sdram_busy_q  <= sdram_busy;
             sdram_owner_q <= sdram_owner;
+            if (cpu_starve_load != 0) cpu_starve_cnt <= cpu_starve_load;
+            else if (cpu_starve_cnt != 0) cpu_starve_cnt <= cpu_starve_cnt - 1;
             // Ensure ICA list has ended before FILE access
             //assert (!(file0_as && ica0_as));
             //assert (!(file1_as && ica1_as));
@@ -463,15 +487,7 @@ module mcd212 (
 
     // we should have 8-9 refresh cycles per horizontal line
     // to fulfill 8192 refreshes per 64ms 
-    assign sdram_refresh_request = video_x < 190 && video_x > 130;
-    always_comb begin
-        cpu_starve = 0;
-
-        if (!config_disable_cpu_starve) begin
-            if (vblank) cpu_starve = video_x > 1200;
-            else cpu_starve = video_x > 1200;
-        end
-    end
+    assign sdram_refresh_request = video_x < 190 && video_x > 145;
 
     wire hblank_no_st;
     wire vblank_no_st;
@@ -482,9 +498,9 @@ module mcd212 (
         .fake_parity(fake_parity),
         .parity(vt_field_parity),
         .sm(command_register_dcr1.sm),
-        .cf(1),  // TODO CF=1 Only accept TV resolutions for now
+        .cf(1),  // CF=1 Only accept TV resolutions for now. Ignore Monitor
         .st(control_register_crsr1w.st),
-        .cm(0),  // TODO Correct source
+        .cm(0),  // Unused
         .fd(command_register_dcr1.fd),
         .video_y(video_y),
         .video_x(video_x),

@@ -453,7 +453,7 @@ module emu (
     // 2. Remove safety margins that would not be perceivable on real CRTs due to overscan
     bit [11:0] crop_size;
     always_comb begin
-        crop_size = 0; // No crop
+        crop_size = 0;  // No crop
         case (vcrop_en)
             1: crop_size = 10'd270;  // 1080/4. Might be good for 50 Hz
             2: crop_size = 10'd216;  // 1080/5. Might be good for 60 Hz
@@ -468,7 +468,7 @@ module emu (
         .ARX((!ar) ? 13'd4 : (13'(ar) - 13'd1)),
         .ARY((!ar) ? 13'd3 : 13'd0),
         .CROP_SIZE(crop_size),
-        .CROP_OFF(0), // TODO Not sure about the offset yet
+        .CROP_OFF(0),  // TODO Not sure about the offset yet
         .SCALE(video_freak_scale)
     );
 `endif

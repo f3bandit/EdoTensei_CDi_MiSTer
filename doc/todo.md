@@ -1,11 +1,6 @@
 # TODOs and known issues
 
 * Implement optional 50/15 µsec emphasis for ADPCM (and CDDA?)
-* Random hang of playback controls in Addams Family Disc 2. Movie still playing. Sudden rainbow colors.
-    * Reproduced by frequently pausing and resuming
-    * No regression. Always present since 251123
-    * Can be reproduced on cdiemu as well
-    * Issue is difficult to reproduce on mame0289-1072-gf43983b62ed
 * Randomly no audio in Mad Dog McCree? Unclear reproduction
 * Check random audio video out of sync (e.g. Mad Dog McCree)
 * Frequency response of CDIC and MPEG audio output might not be 100% accurate

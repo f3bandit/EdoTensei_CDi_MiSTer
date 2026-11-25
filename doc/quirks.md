@@ -94,3 +94,9 @@ by emulation errors but are also present on the real machine.
     * This is actually in the game and a programming error.
   * The Tab 4 on the main menu has a "Black folder glitch"
     * This is a wrong video frame and an authoring error by the developer
+* The movie "Addams Family" (and probably more) can freeze when repeatedly pausing and resuming by hammering B1
+  * After a while in the frozen state, the PBC is overwritten with rainbow graphics, followed by a crash and reboot
+  * This is a bug in "Edison 1.2", the/a movie player of the authoring kit for "CD-i Digital Video"
+  * Present on real hardware as well and a result of a race condition
+
+ 

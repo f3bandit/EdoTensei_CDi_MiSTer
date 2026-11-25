@@ -290,7 +290,7 @@ def addams_family_pbc_reached(machine):
         event_script="stimulus/addams_slowmotion.event",
         restore_state=restore_state,
         save_at_frame=(
-            357,  # Just after Slow Motion PBC has been opened
+            362,  # Just after Slow Motion PBC has been opened
             "savestates/cdi_addams_slow_motion_reached.vls",
         ),
     )

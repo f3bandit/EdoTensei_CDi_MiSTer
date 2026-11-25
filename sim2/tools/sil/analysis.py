@@ -246,7 +246,12 @@ def check_addams_family_crazy_pause(machine):
 def check_addams_family_resume_from_slow_motion(machine):
     desync_max = 350
     stabilizing_frames_cnt = 0
-    buffers_below_10 = False
+
+    # Count the desync_valid outputs with 10 or less pictures in buffer
+    # This will occur when the playback is normalized
+    # Before, I just checked IF one occured. But it seems after resuming normal
+    # playback, it starts pretty normal before the FIFO is flooded
+    buffers_below_10 = 0
 
     chspeed_to_normal = False
 
@@ -262,8 +267,7 @@ def check_addams_family_resume_from_slow_motion(machine):
                 buffers = int(fields[5])
 
                 # Move target. Must never be worse
-
-                if buffers_below_10:
+                if buffers_below_10 > 3:
                     desync_max = desync
                     print(desync_max)
 
@@ -276,8 +280,8 @@ def check_addams_family_resume_from_slow_motion(machine):
 
                 print(desync, buffers, stabilizing_frames_cnt)
 
-                if buffers < 10 and not buffers_below_10:
-                    buffers_below_10 = True
+                if buffers < 10 and buffers_below_10 < 3:
+                    buffers_below_10 += 1
                     print("buffers below 10")
 
     assert stabilizing_frames_cnt > 80, "No speedup?"
