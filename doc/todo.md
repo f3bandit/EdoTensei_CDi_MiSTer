@@ -17,7 +17,6 @@
 * "The Secret of Nimh" (Philips Edition) has the wrong frame rate? Sometimes?
 * Leaving the cake Puzzle in 7th Guest freezes (everytime?)
 * Sound bugs on the police procedures disk?
-* Find a better solution for reducing CPU speed
 * Give a signal to the user when CPU data stalling occured
 * Find a better solution for CD data stalling (plugging USB devices)
     * PSX core seems to halt the whole machine to avoid this situation
@@ -26,7 +25,7 @@
 * Fix hang on audio track stop or change in media player
 * Cheat support?
     * Since the CD-i has a multi tasking operating system, this can only be achieved by OS9 aware memory access
-* Fix reset behaviour (Core is sometimes hanging after reset)
+* Fix reset behavior (Core is sometimes hanging after reset)
 * Find a solution for HDMI resyncs when interlacing is activated
 * Check compatibility with CDs that have track index 2 as opposed to the usual 0 and 1
     * Possible discs? "Philips CDI Format Test Disc 1 (Europe)" and a disc by Zeneca Pharmaceuticals Group, "An Interactive Medical Program"

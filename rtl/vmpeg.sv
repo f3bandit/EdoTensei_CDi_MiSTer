@@ -104,7 +104,8 @@ module vmpeg (
 
     wire fmv_event_picture_starts_display;
     wire fmv_picture_selected;
-    wire fmv_window_scan_started;
+    wire fmv_event_picture_status;
+    wire fmv_event_end_of_display;
     wire fmv_event_last_picture_starts_display;
     wire fmv_event_first_intra_frame_seq_starts_display;
     wire fmv_event_first_intra_frame_gop_starts_display;
@@ -173,7 +174,8 @@ module vmpeg (
         .event_buffer_underflow(fmv_event_buffer_underflow),
         .event_picture_starts_display(fmv_event_picture_starts_display),
         .picture_selected(fmv_picture_selected),
-        .window_scan_started(fmv_window_scan_started),
+        .event_picture_status(fmv_event_picture_status),
+        .event_end_of_display(fmv_event_end_of_display),
         .event_last_picture_starts_display(fmv_event_last_picture_starts_display),
         .event_first_intra_frame_gop_starts_display(fmv_event_first_intra_frame_gop_starts_display),
         .event_first_intra_frame_seq_starts_display(fmv_event_first_intra_frame_seq_starts_display),
@@ -458,6 +460,21 @@ module vmpeg (
 
     bit [15:0] fmv_video_data_input_command_register = 0;
 
+    // Software-seeded GEN_FRAME_RATE countdown for window admission.
+    // Readback only: the legacy picture scheduler remains independent.
+    // The FMV driver reads GEN_FRAME_RATE before sending certain window updates
+    // Positive values lets it proceed, zero or negative make it wait
+    // Fixes Flying Mattes window positioning and recovery after pause/resume.
+    bit signed [15:0] fmv_readback_count;
+    bit fmv_readback_programmed;
+    wire signed [16:0] fmv_readback_next = $signed(
+        fmv_readback_count
+    ) - $signed(
+        {1'b0, fmv_display_rate}
+    ) + (fmv_readback_count <= 0 ? $signed(
+        {1'b0, fmv_picture_rate}
+    ) : 17'sd0);
+
     // GEN_DEC_CMD @ 00E04088
     // 0x2202 for stills?
     // [15:14] Redecode count?
@@ -569,8 +586,8 @@ module vmpeg (
             15'h2052: dout = {9'b0, fmv_pictures_in_fifo};  // 00E040A4 ?? Pictures in fifo?
             15'h2054: dout = fmv_picture_rate;  // E040A8 Picture Rate Only read.
             15'h2055: dout = fmv_display_rate;  // e040aa ?? Display Rate ? Only read.
-            // Approximate GEN_FRAME_RATE as one tick: allow window updates.
-            15'h2056: dout = 16'd1;
+            // Until software programs the countdown, allow startup window updates.
+            15'h2056: dout = fmv_readback_programmed ? fmv_readback_count : 16'd1;
             15'h2060: dout = fmv_system_command_register;  // e040c0
             15'h2061: dout = fmv_video_command_register;  // e040c2
             15'h2062: dout = {12'b0, fmv_stream_number};  // e040c4
@@ -616,16 +633,10 @@ module vmpeg (
 
     // Registers accepted at a field boundary, awaiting a new picture.
     bit next_window_pending;
-    bit register_update_late, next_window_late;
-    // Approximate the picture-update deadline using the start of scanout.
-    // Keep a late update's complete window together for the following picture.
-    typedef struct packed {
-        bit [8:0] display_y, display_x;
-        bit [8:0] crop_y, crop_x;
-        bit [8:0] width, height;
-    } window_state_s;
-    window_state_s deferred_window;
-    bit deferred_window_pending;
+    bit window_ack_pending;
+    bit window_picture_seen;
+    // Keep picture updates pending until selection. Return their permission
+    // with PIC so a later host request cannot overwrite unconsumed geometry.
     bit last_picture_held;
     wire held_window_update = !vsync && vsync_q && last_picture_held && !fmv_picture_selected;
     bit [8:0] next_display_offset_x, next_display_offset_y;
@@ -660,6 +671,8 @@ module vmpeg (
             fmv_dclk <= 0;
             fmv_dclk_start_video_latched <= 0;
             fmv_decoder_command <= 0;
+            fmv_readback_count <= 1;
+            fmv_readback_programmed <= 0;
             fmv_dsp_enable <= 0;
             fmv_interrupt_enable_register <= 0;
             fmv_interrupt_status_register <= 0;
@@ -692,11 +705,16 @@ module vmpeg (
             fmv_demuxer_scr_update_request_cnt <= 0;
             register_update_latch <= 0;
             next_window_pending <= 0;
-            register_update_late <= 0;
-            next_window_late <= 0;
-            deferred_window_pending <= 0;
+            window_ack_pending <= 0;
+            window_picture_seen <= 0;
             last_picture_held <= 0;
         end else begin
+            if (!fmv_decoder_active || fmv_reset_persistent_storage || fmv_slow_motion != 0)
+                fmv_readback_programmed <= 0;
+            else if (fmv_readback_programmed && fmv_playback_active && !vsync && vsync_q)
+                fmv_readback_count <= fmv_readback_next[15:0];
+            if (!fmv_decoder_active || fmv_reset_persistent_storage) window_picture_seen <= 0;
+            else if (fmv_picture_selected) window_picture_seen <= 1;
             if (!fmv_decoder_active || fmv_reset_persistent_storage || fmv_picture_selected)
                 last_picture_held <= 0;
             if (fmv_event_last_picture_starts_display) last_picture_held <= 1;
@@ -725,60 +743,39 @@ module vmpeg (
 
             if (vsync && !vsync_q) fmv_interrupt_status_register.vsync <= 1;
 
-            // This part of the Window update mechanism was derived from measurements
-            // via usage of generative AI.
-
-            // Once the final picture is held, finish updates on field boundaries;
-            // there will be no next picture to consume them.
-            if ((fmv_picture_selected || held_window_update) && deferred_window_pending) begin
-                {latched_display_offset_y, latched_display_offset_x,
-                 latched_window_offset_y, latched_window_offset_x,
-                 latched_window_width, latched_window_height} <= deferred_window;
-                deferred_window_pending <= 0;
+            if (fmv_event_picture_starts_display && window_ack_pending) begin
+                fmv_interrupt_status_register.vcup <= 1;
+                window_ack_pending <= 0;
             end
 
             // Scroll still updates each field. A pending picture update must
             // be consumed before a scroll rather than being discarded.
             if (next_window_pending && (fmv_picture_selected || held_window_update ||
                 (vblank && scroll_update_write))) begin
-                if (fmv_picture_selected && next_window_late) begin
-                    deferred_window <= {
-                        next_display_offset_y,
-                        next_display_offset_x,
-                        next_window_offset_y,
-                        next_window_offset_x,
-                        next_window_width,
-                        next_window_height
-                    };
-                    deferred_window_pending <= 1;
-                end else begin
-                    {latched_display_offset_y, latched_display_offset_x,
-                     latched_window_offset_y, latched_window_offset_x,
-                     latched_window_width, latched_window_height} <=
-                        {
-                        next_display_offset_y,
-                        next_display_offset_x,
-                        next_window_offset_y,
-                        next_window_offset_x,
-                        next_window_width,
-                        next_window_height
-                    };
-                    deferred_window_pending <= 0;
-                end
+                {latched_display_offset_y, latched_display_offset_x,
+                 latched_window_offset_y, latched_window_offset_x,
+                 latched_window_width, latched_window_height} <= {
+                    next_display_offset_y,
+                    next_display_offset_x,
+                    next_window_offset_y,
+                    next_window_offset_x,
+                    next_window_width,
+                    next_window_height
+                };
                 next_window_pending <= 0;
+                if (!fmv_picture_selected && window_ack_pending) begin
+                    fmv_interrupt_status_register.vcup <= 1;
+                    window_ack_pending <= 0;
+                end
             end
 
             if (!vsync && vsync_q && register_update_latch) begin
                 register_update_latch <= 0;
-
-                // This part of the Window update mechanism was derived from measurements
-                // via usage of generative AI.
-                fmv_interrupt_status_register.vcup <= 1;
                 fmv_interrupt_status_register.dcl <= 1;
-                next_window_late <= register_update_late;
-                if (register_update_scroll) begin
-                    deferred_window_pending <= 0;
-                    next_window_late <= 0;
+                // No additional picture stage: permission follows consumption.
+                if (register_update_scroll || !fmv_decoder_active || last_picture_held) begin
+                    fmv_interrupt_status_register.vcup <= 1;
+                    window_ack_pending <= 0;
                     latched_display_offset_y <= video_ctrl_x_display[8:0];
                     latched_display_offset_x <= video_ctrl_y_display[8:0];
                     latched_window_offset_y <= video_ctrl_decoder_offset_y[8:0];
@@ -794,6 +791,10 @@ module vmpeg (
                     next_window_width <= video_ctrl_window_width[8:0];
                     next_window_height <= video_ctrl_window_height[8:0];
                     next_window_pending <= 1;
+                    if (!window_picture_seen) begin
+                        fmv_interrupt_status_register.vcup <= 1;
+                        window_ack_pending <= 0;
+                    end else window_ack_pending <= 1;
                 end
             end
 
@@ -805,8 +806,8 @@ module vmpeg (
             if (fmv_event_first_intra_frame_gop_starts_display)
                 fmv_interrupt_status_register.gop <= 1;
 
-            if (fmv_event_picture_starts_display) fmv_interrupt_status_register.pic <= 1;
-            if (fmv_event_last_picture_starts_display) fmv_interrupt_status_register.eod <= 1;
+            if (fmv_event_picture_status) fmv_interrupt_status_register.pic <= 1;
+            if (fmv_event_end_of_display) fmv_interrupt_status_register.eod <= 1;
             if (fmv_event_program_end) fmv_interrupt_status_register.eii <= 1;
             if (fmv_event_sequence_end) fmv_interrupt_status_register.esi <= 1;
             if (fmv_event_buffer_underflow) begin
@@ -1093,6 +1094,7 @@ module vmpeg (
 
                             if (din[6]) begin  // 0040 Step
                                 fmv_single_step <= 1;
+                                fmv_decoder_active <= 1;
                                 fmv_dclk_start_video_latched <= 0;
 
                                 // We need to protect the FMV driver from discarded frames.
@@ -1168,8 +1170,7 @@ module vmpeg (
 
                             // 0008 RegsUpd
                             if (din[3]) begin
-                                register_update_latch <= 1;
-                                register_update_late <= fmv_playback_active && fmv_window_scan_started;
+                                register_update_latch  <= 1;
                                 register_update_scroll <= din[2];
                                 $display("RegsUpd");
                             end
@@ -1245,6 +1246,7 @@ module vmpeg (
                             // TODO I'm very unsure about this
                             if (din[15:8] == 8'h22 && fmv_system_command_register[4] == 0) begin
                                 fmv_single_step <= 1;
+                                fmv_decoder_active <= 1;
 
                                 image_width <= {5'b0, fmv_decoder_width};
                                 image_height <= {7'b0, fmv_decoder_height};
@@ -1268,7 +1270,11 @@ module vmpeg (
                         end
                         15'h2056: begin
                             $display("FMV Write GEN_FRAME_RATE %x %x ?", address[15:1], din);
-                            // Writes are ignored by the constant approximation.
+                            // Writes seed the readback only, not the playback scheduler.
+                            if (fmv_slow_motion == 0) begin
+                                fmv_readback_count <= din;
+                                fmv_readback_programmed <= 1;
+                            end
                         end
                         15'h2001: begin
                             $display("FMV Write Image Width2 %x %x", address[15:1], din);

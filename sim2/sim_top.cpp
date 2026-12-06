@@ -422,7 +422,10 @@ class CDi {
         }
 
         bool Load(VerilatedRestore &os) {
-            os >> version >> image_path >> time30mhz >> tracetime;
+            os >> version;
+            if (version != kVersion && version != 3)
+                return false;
+            os >> image_path >> time30mhz >> tracetime;
             os >> frame_index >> fmv_frame_cnt >> phase_accumulator;
             os >> mpeg_clk_calc_ticks30 >> mpeg_clk_calc_ticks >> pixel_index;
             os >> hps_buffer_index >> hps_nvram_backup_active >> ignore_first_hps_din;
@@ -440,11 +443,24 @@ class CDi {
                 InputEvent event{};
                 uint8_t kind;
                 os >> event.frame >> kind >> event.hold_frames >> event.analog_x >> event.analog_y >> event.save_path;
+                // Consume retired sub-frame fields from old version-3 states.
+                if (version == 3) {
+                    uint16_t discarded_line;
+                    os >> discarded_line;
+                    if (discarded_line >= height)
+                        return false;
+                }
                 if (kind > static_cast<uint8_t>(InputKind::Quit))
                     return false;
                 event.kind = static_cast<InputKind>(kind);
                 input_events.push_back(event);
             }
+            if (version == 3) {
+                uint64_t discarded_frame;
+                uint16_t discarded_line, discarded_release_line[2];
+                os >> discarded_frame >> discarded_line >> discarded_release_line[0] >> discarded_release_line[1];
+            }
+            version = kVersion;
             return true;
         }
     };

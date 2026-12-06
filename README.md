@@ -149,3 +149,17 @@ the program flow of the CD-i boot process.
 * http://www.icdia.co.uk/microware/index.html
 * https://github.com/Stovent/CeDImu/blob/master/src/CDI/OS9/SystemCalls.hpp
 * playcdi (by CD-i Fan) (auto play for Mono I PCB)
+
+
+## AI disclaimer
+
+As of November 2026, I've noticed that there is a lot of hate for AI vibe coding.
+Since I'm not sure if this also counts for AI assistance, these lines are here 
+to ease my conscience a bit.
+
+This project started way before agentic AI was a thing and the SystemVerilog code
+is still showing that to this day. AI assistance is used to improve the quality at places
+the machine has become very good at. Accuracy of this core was and still is the top priority.
+
+[I want to be open about everything that was created in this project using AI assistance.](doc/ai_disclaimer.md)
+

@@ -55,3 +55,8 @@ c5_pin_model_dump.txt
 *.cdf
 **/.DS_Store
 *.cpython-314.pyc
+
+/.release-validation/
+/sim2/images
+
+/sim2/cdimono1

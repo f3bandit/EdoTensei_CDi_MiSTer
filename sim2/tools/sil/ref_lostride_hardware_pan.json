@@ -1,0 +1,1121 @@
+{
+  "source_repository": "cdi_LostRide_decomp",
+  "source_commit": "515abdca4fde2cbcb52f64fd818cf19667a90564",
+  "source_paths": [
+    "measurements/frame_rate_admission/pal_early_positions.json",
+    "measurements/frame_rate_admission/pal_positions.json"
+  ],
+  "note": "Original VMPEG PAL capture. Compare decoded BMP file identity and crop; host field order/timestamps are not calibrated IRQ timestamps. Later serial-output stalls are excluded.",
+  "records": [
+    {
+      "field": 1,
+      "seconds": 42.0,
+      "score": 0.9521,
+      "source": 165,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "bf6985daf01658c19e1627697feb9b329ddda545f716090e66233b6e386489ec",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 2,
+      "seconds": 42.02,
+      "score": 0.941,
+      "source": 164,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "1c82ba94e4560c2f91200ffc61e045071688b2532f6374ecb415b246ee66c589",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 3,
+      "seconds": 42.04,
+      "score": 0.96,
+      "source": 166,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "fa7d73b0732fbd79c910057db8522c75a24c12dcfe1437b850a36a8f7a231e85",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 4,
+      "seconds": 42.06,
+      "score": 0.9452,
+      "source": 165,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "bf6985daf01658c19e1627697feb9b329ddda545f716090e66233b6e386489ec",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 5,
+      "seconds": 42.08,
+      "score": 0.9507,
+      "source": 167,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "5d84695dda6298805f79154a095a348150872ddfc6e8afee6f58c7612c93625d",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 6,
+      "seconds": 42.1,
+      "score": 0.9538,
+      "source": 166,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "fa7d73b0732fbd79c910057db8522c75a24c12dcfe1437b850a36a8f7a231e85",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 7,
+      "seconds": 42.12,
+      "score": 0.9472,
+      "source": 168,
+      "crop": 96,
+      "baseline": 92,
+      "identity": "4261cb392e307442721a16d2c20348bbc0a7078ed6da9caf61a6679ed016fcb7",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 8,
+      "seconds": 42.14,
+      "score": 0.9461,
+      "source": 167,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "5d84695dda6298805f79154a095a348150872ddfc6e8afee6f58c7612c93625d",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 9,
+      "seconds": 42.16,
+      "score": 0.9716,
+      "source": 169,
+      "crop": 92,
+      "baseline": 88,
+      "identity": "681a1a62492ced9c19554c1f61f668b27d2a74f0a33de5a047eeb128d53fde95",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 10,
+      "seconds": 42.18,
+      "score": 0.9396,
+      "source": 168,
+      "crop": 96,
+      "baseline": 92,
+      "identity": "4261cb392e307442721a16d2c20348bbc0a7078ed6da9caf61a6679ed016fcb7",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 11,
+      "seconds": 42.2,
+      "score": 0.9729,
+      "source": 170,
+      "crop": 88,
+      "baseline": 84,
+      "identity": "bd497f99e010fa66a8f43535e0b13d072aecddfe4c899e866e168f1f52694935",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 12,
+      "seconds": 42.22,
+      "score": 0.9705,
+      "source": 169,
+      "crop": 92,
+      "baseline": 88,
+      "identity": "681a1a62492ced9c19554c1f61f668b27d2a74f0a33de5a047eeb128d53fde95",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 13,
+      "seconds": 42.24,
+      "score": 0.9642,
+      "source": 171,
+      "crop": 84,
+      "baseline": 80,
+      "identity": "1c5e39ed5fcae0209d380cd4bc31198862cac6f9fa95b9b107e3dd20faf9180b",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 14,
+      "seconds": 42.26,
+      "score": 0.9669,
+      "source": 170,
+      "crop": 88,
+      "baseline": 84,
+      "identity": "bd497f99e010fa66a8f43535e0b13d072aecddfe4c899e866e168f1f52694935",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 15,
+      "seconds": 42.28,
+      "score": 0.9036,
+      "source": 172,
+      "crop": 80,
+      "baseline": 76,
+      "identity": "ac4e0a39aa889e63b8214037e1795356e9e08456c0aa5dfee84afc14418397f5",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 16,
+      "seconds": 42.3,
+      "score": 0.9624,
+      "source": 171,
+      "crop": 84,
+      "baseline": 80,
+      "identity": "1c5e39ed5fcae0209d380cd4bc31198862cac6f9fa95b9b107e3dd20faf9180b",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 17,
+      "seconds": 42.32,
+      "score": 0.9156,
+      "source": 173,
+      "crop": 76,
+      "baseline": 72,
+      "identity": "8feb58ae6e3d99fb6a5b498c7fb340018ee87daf0f7c8450e762f345782c0bb2",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 19,
+      "seconds": 42.36,
+      "score": 0.9443,
+      "source": 174,
+      "crop": 72,
+      "baseline": 68,
+      "identity": "ee084c32107b1e44a569a74a5d7fef76f19b404f03feb72d39ac290580954b73",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 21,
+      "seconds": 42.4,
+      "score": 0.9439,
+      "source": 175,
+      "crop": 68,
+      "baseline": 64,
+      "identity": "c05b73f4c8db5eda3702485cafb929401a5d6fd2bcd28c40ad4283ffce25fada",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 22,
+      "seconds": 42.42,
+      "score": 0.9318,
+      "source": 174,
+      "crop": 72,
+      "baseline": 68,
+      "identity": "ee084c32107b1e44a569a74a5d7fef76f19b404f03feb72d39ac290580954b73",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 23,
+      "seconds": 42.44,
+      "score": 0.9381,
+      "source": 176,
+      "crop": 64,
+      "baseline": 60,
+      "identity": "2822fa6d71b440e75e379c1426c2993803d4da1e1d292d05074e6bde313ac02b",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 24,
+      "seconds": 42.46,
+      "score": 0.927,
+      "source": 175,
+      "crop": 68,
+      "baseline": 64,
+      "identity": "c05b73f4c8db5eda3702485cafb929401a5d6fd2bcd28c40ad4283ffce25fada",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 25,
+      "seconds": 42.48,
+      "score": 0.9572,
+      "source": 177,
+      "crop": 60,
+      "baseline": 56,
+      "identity": "8760df13609b7147d676a89b56f3a5dfaee9e18da7c3f69ecb1ef92d5f2cbe0a",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 26,
+      "seconds": 42.5,
+      "score": 0.9132,
+      "source": 176,
+      "crop": 64,
+      "baseline": 60,
+      "identity": "2822fa6d71b440e75e379c1426c2993803d4da1e1d292d05074e6bde313ac02b",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 27,
+      "seconds": 42.52,
+      "score": 0.9842,
+      "source": 178,
+      "crop": 56,
+      "baseline": 52,
+      "identity": "01c7d00639cbe93c756a8aa746ec4333d98427a60275df661982a4140abbc5b6",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 28,
+      "seconds": 42.54,
+      "score": 0.9432,
+      "source": 177,
+      "crop": 60,
+      "baseline": 56,
+      "identity": "8760df13609b7147d676a89b56f3a5dfaee9e18da7c3f69ecb1ef92d5f2cbe0a",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 29,
+      "seconds": 42.56,
+      "score": 0.9752,
+      "source": 179,
+      "crop": 52,
+      "baseline": 48,
+      "identity": "ee23b8c2831f85f19712a0e275d0720449b21152aa020d548a15a378b746596c",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 30,
+      "seconds": 42.58,
+      "score": 0.9811,
+      "source": 178,
+      "crop": 56,
+      "baseline": 52,
+      "identity": "01c7d00639cbe93c756a8aa746ec4333d98427a60275df661982a4140abbc5b6",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 31,
+      "seconds": 42.6,
+      "score": 0.9728,
+      "source": 180,
+      "crop": 48,
+      "baseline": 44,
+      "identity": "9e1d4c6c1e56aa31e8a29c9be78fbf3ffc5ae0ee471bd8397d12967bd13abc2b",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 32,
+      "seconds": 42.62,
+      "score": 0.9682,
+      "source": 179,
+      "crop": 52,
+      "baseline": 48,
+      "identity": "ee23b8c2831f85f19712a0e275d0720449b21152aa020d548a15a378b746596c",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 33,
+      "seconds": 42.64,
+      "score": 0.978,
+      "source": 181,
+      "crop": 44,
+      "baseline": 40,
+      "identity": "993a146e646d0cb5304d64309df9fa5f978b7e643b66923d38fc7109bc249238",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 34,
+      "seconds": 42.66,
+      "score": 0.9676,
+      "source": 180,
+      "crop": 48,
+      "baseline": 44,
+      "identity": "9e1d4c6c1e56aa31e8a29c9be78fbf3ffc5ae0ee471bd8397d12967bd13abc2b",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 35,
+      "seconds": 42.68,
+      "score": 0.9734,
+      "source": 182,
+      "crop": 40,
+      "baseline": 36,
+      "identity": "8831df5c8806d3683aa92b768c179ad7ba990422daecdc2eb4624f5986f128b5",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 36,
+      "seconds": 42.7,
+      "score": 0.9755,
+      "source": 181,
+      "crop": 44,
+      "baseline": 40,
+      "identity": "993a146e646d0cb5304d64309df9fa5f978b7e643b66923d38fc7109bc249238",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 37,
+      "seconds": 42.72,
+      "score": 0.9907,
+      "source": 183,
+      "crop": 36,
+      "baseline": 32,
+      "identity": "cf0614f8d64bdcca12cb53993d45d94919e73781cd4cc76e74d452546906beb9",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 38,
+      "seconds": 42.74,
+      "score": 0.9701,
+      "source": 182,
+      "crop": 40,
+      "baseline": 36,
+      "identity": "8831df5c8806d3683aa92b768c179ad7ba990422daecdc2eb4624f5986f128b5",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 39,
+      "seconds": 42.76,
+      "score": 0.9794,
+      "source": 184,
+      "crop": 32,
+      "baseline": 28,
+      "identity": "86291da918b80babeccf832237e9ac138cad921a2d7d8a156e3b4b20ba9301de",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 40,
+      "seconds": 42.78,
+      "score": 0.9831,
+      "source": 183,
+      "crop": 36,
+      "baseline": 32,
+      "identity": "cf0614f8d64bdcca12cb53993d45d94919e73781cd4cc76e74d452546906beb9",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 41,
+      "seconds": 42.8,
+      "score": 0.9754,
+      "source": 185,
+      "crop": 28,
+      "baseline": 24,
+      "identity": "d9423483bf6dbe138848475beaf47a8cd888b7e5bd0815a48d18611fae227126",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 42,
+      "seconds": 42.82,
+      "score": 0.9614,
+      "source": 184,
+      "crop": 32,
+      "baseline": 28,
+      "identity": "86291da918b80babeccf832237e9ac138cad921a2d7d8a156e3b4b20ba9301de",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 43,
+      "seconds": 42.84,
+      "score": 0.9739,
+      "source": 186,
+      "crop": 24,
+      "baseline": 20,
+      "identity": "b5ed05c73bd9d78f31b570ca497a0fc9b5cb1b7dd0a20733f74c0c7f175fcd10",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 44,
+      "seconds": 42.86,
+      "score": 0.9655,
+      "source": 185,
+      "crop": 28,
+      "baseline": 24,
+      "identity": "d9423483bf6dbe138848475beaf47a8cd888b7e5bd0815a48d18611fae227126",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 45,
+      "seconds": 42.88,
+      "score": 0.9578,
+      "source": 187,
+      "crop": 20,
+      "baseline": 16,
+      "identity": "338a279976c705cf3f4b325362b3e15ea9b2e08f1ff3271fdb647325d0de0f58",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 46,
+      "seconds": 42.9,
+      "score": 0.9674,
+      "source": 186,
+      "crop": 24,
+      "baseline": 20,
+      "identity": "b5ed05c73bd9d78f31b570ca497a0fc9b5cb1b7dd0a20733f74c0c7f175fcd10",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 47,
+      "seconds": 42.92,
+      "score": 0.9361,
+      "source": 188,
+      "crop": 16,
+      "baseline": 12,
+      "identity": "ad97f78bd8a7855c6cca05acdbf0414df789ef6ba95faf55ce7a294cd2d2a743",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 48,
+      "seconds": 42.94,
+      "score": 0.9563,
+      "source": 187,
+      "crop": 20,
+      "baseline": 16,
+      "identity": "338a279976c705cf3f4b325362b3e15ea9b2e08f1ff3271fdb647325d0de0f58",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 49,
+      "seconds": 42.96,
+      "score": 0.9599,
+      "source": 189,
+      "crop": 12,
+      "baseline": 8,
+      "identity": "ed7789a51c463ca683944418629051d5f905efce9a50a2831ca5637cb211c592",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 50,
+      "seconds": 42.98,
+      "score": 0.9255,
+      "source": 188,
+      "crop": 16,
+      "baseline": 12,
+      "identity": "ad97f78bd8a7855c6cca05acdbf0414df789ef6ba95faf55ce7a294cd2d2a743",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 51,
+      "seconds": 43.0,
+      "score": 0.978,
+      "source": 190,
+      "crop": 8,
+      "baseline": 4,
+      "identity": "575780facdb910904db315240e81545ff07ad7681b4c5ea96a42c113e90b6cfa",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 52,
+      "seconds": 43.02,
+      "score": 0.9547,
+      "source": 189,
+      "crop": 12,
+      "baseline": 8,
+      "identity": "ed7789a51c463ca683944418629051d5f905efce9a50a2831ca5637cb211c592",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 53,
+      "seconds": 43.04,
+      "score": 0.9879,
+      "source": 191,
+      "crop": 4,
+      "baseline": 0,
+      "identity": "1fcaf83c61f9c8ce2f0b505efbb6b7fd3640bef7b9d98f268319bb1586d8e81f",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 54,
+      "seconds": 43.06,
+      "score": 0.9778,
+      "source": 190,
+      "crop": 8,
+      "baseline": 4,
+      "identity": "575780facdb910904db315240e81545ff07ad7681b4c5ea96a42c113e90b6cfa",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 55,
+      "seconds": 43.08,
+      "score": 0.9732,
+      "source": 192,
+      "crop": 0,
+      "baseline": 192,
+      "identity": "720ccd9d8b182863f71e2cecc6a7cd1af8221c9a83973e2183346d77927df2be",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 56,
+      "seconds": 43.1,
+      "score": 0.9877,
+      "source": 191,
+      "crop": 4,
+      "baseline": 0,
+      "identity": "1fcaf83c61f9c8ce2f0b505efbb6b7fd3640bef7b9d98f268319bb1586d8e81f",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 57,
+      "seconds": 43.12,
+      "score": 0.9789,
+      "source": 193,
+      "crop": 192,
+      "baseline": 188,
+      "identity": "13acb27357b135d4efc0dce7f5ac311c73f0ce1e1968a19454c8a921199a79ec",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 58,
+      "seconds": 43.14,
+      "score": 0.9698,
+      "source": 192,
+      "crop": 0,
+      "baseline": 192,
+      "identity": "720ccd9d8b182863f71e2cecc6a7cd1af8221c9a83973e2183346d77927df2be",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 59,
+      "seconds": 43.16,
+      "score": 0.9783,
+      "source": 194,
+      "crop": 188,
+      "baseline": 184,
+      "identity": "003c5c53afc4a9d517f4803189d5ca3885940fcdb3c98cb3178627a3e087cb6d",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 60,
+      "seconds": 43.18,
+      "score": 0.9771,
+      "source": 193,
+      "crop": 192,
+      "baseline": 188,
+      "identity": "13acb27357b135d4efc0dce7f5ac311c73f0ce1e1968a19454c8a921199a79ec",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 61,
+      "seconds": 43.2,
+      "score": 0.9769,
+      "source": 195,
+      "crop": 184,
+      "baseline": 180,
+      "identity": "391f04d03eea52cc711be8102186842e263142a5d91eb5b6201295e78593c74c",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 62,
+      "seconds": 43.22,
+      "score": 0.9769,
+      "source": 194,
+      "crop": 188,
+      "baseline": 184,
+      "identity": "003c5c53afc4a9d517f4803189d5ca3885940fcdb3c98cb3178627a3e087cb6d",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 63,
+      "seconds": 43.24,
+      "score": 0.9692,
+      "source": 196,
+      "crop": 180,
+      "baseline": 176,
+      "identity": "82efc3bb1ca14acec9bffd7eaaad398c9fb9ffec2dd63490bc466db4dcc0eff1",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 64,
+      "seconds": 43.26,
+      "score": 0.9756,
+      "source": 195,
+      "crop": 184,
+      "baseline": 180,
+      "identity": "391f04d03eea52cc711be8102186842e263142a5d91eb5b6201295e78593c74c",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 65,
+      "seconds": 43.28,
+      "score": 0.9734,
+      "source": 197,
+      "crop": 176,
+      "baseline": 176,
+      "identity": "83b051589a0474df75ed4e48701fcc88af4990de8cff036e70013657912a3f60",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 66,
+      "seconds": 43.3,
+      "score": 0.966,
+      "source": 196,
+      "crop": 180,
+      "baseline": 176,
+      "identity": "82efc3bb1ca14acec9bffd7eaaad398c9fb9ffec2dd63490bc466db4dcc0eff1",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 67,
+      "seconds": 43.32,
+      "score": 0.9678,
+      "source": 198,
+      "crop": 172,
+      "baseline": 172,
+      "identity": "23043e742a4cdc4ea59e3c9ee10180d4be117d9e2b162caea6bdd5186b0549e0",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 68,
+      "seconds": 43.34,
+      "score": 0.9715,
+      "source": 197,
+      "crop": 176,
+      "baseline": 176,
+      "identity": "83b051589a0474df75ed4e48701fcc88af4990de8cff036e70013657912a3f60",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 69,
+      "seconds": 43.36,
+      "score": 0.9674,
+      "source": 199,
+      "crop": 168,
+      "baseline": 168,
+      "identity": "51d27927b95cf8701b86ca510d5cdd5ab26cf34a97bb919b2662adc264b949a6",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 70,
+      "seconds": 43.38,
+      "score": 0.9596,
+      "source": 198,
+      "crop": 172,
+      "baseline": 172,
+      "identity": "23043e742a4cdc4ea59e3c9ee10180d4be117d9e2b162caea6bdd5186b0549e0",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 71,
+      "seconds": 43.4,
+      "score": 0.975,
+      "source": 200,
+      "crop": 164,
+      "baseline": 164,
+      "identity": "270e9cbc14b03cc9b099082bd8fda4f275e6e571a5d7c65babd66d90b8d98fa1",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 72,
+      "seconds": 43.42,
+      "score": 0.9612,
+      "source": 199,
+      "crop": 168,
+      "baseline": 168,
+      "identity": "51d27927b95cf8701b86ca510d5cdd5ab26cf34a97bb919b2662adc264b949a6",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 73,
+      "seconds": 43.44,
+      "score": 0.9732,
+      "source": 201,
+      "crop": 160,
+      "baseline": 160,
+      "identity": "db0cb3bd0715dd925661303069e55e252294778e127cc477e4179713a8e79859",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 74,
+      "seconds": 43.46,
+      "score": 0.9689,
+      "source": 200,
+      "crop": 164,
+      "baseline": 164,
+      "identity": "270e9cbc14b03cc9b099082bd8fda4f275e6e571a5d7c65babd66d90b8d98fa1",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 75,
+      "seconds": 43.48,
+      "score": 0.9762,
+      "source": 202,
+      "crop": 156,
+      "baseline": 156,
+      "identity": "f4200f4e1890ac993b851404131dd1a8ff617e22e8f714062bbe10c32cda11e5",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 76,
+      "seconds": 43.5,
+      "score": 0.9687,
+      "source": 201,
+      "crop": 160,
+      "baseline": 160,
+      "identity": "db0cb3bd0715dd925661303069e55e252294778e127cc477e4179713a8e79859",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 77,
+      "seconds": 43.52,
+      "score": 0.9779,
+      "source": 203,
+      "crop": 152,
+      "baseline": 152,
+      "identity": "8541a994d461ddb3431cfc905edc53a2189ea91398060db6f0e52c47c38b7a30",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 78,
+      "seconds": 43.54,
+      "score": 0.973,
+      "source": 202,
+      "crop": 156,
+      "baseline": 156,
+      "identity": "f4200f4e1890ac993b851404131dd1a8ff617e22e8f714062bbe10c32cda11e5",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 79,
+      "seconds": 43.56,
+      "score": 0.9821,
+      "source": 204,
+      "crop": 148,
+      "baseline": 148,
+      "identity": "7b8328499bf4e2ebb7e8922936c6e99d6ef0e55aa1684dc032c75a16444614dd",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 80,
+      "seconds": 43.58,
+      "score": 0.9751,
+      "source": 203,
+      "crop": 152,
+      "baseline": 152,
+      "identity": "8541a994d461ddb3431cfc905edc53a2189ea91398060db6f0e52c47c38b7a30",
+      "reference": "pal_early_positions.json"
+    },
+    {
+      "field": 1,
+      "seconds": 43.6,
+      "score": 0.9787,
+      "source": 205,
+      "crop": 144,
+      "baseline": 144,
+      "identity": "f625d46fd5f029161a20efa8693f4d8f9cbc609994667983967a8ae36ae03b70",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 2,
+      "seconds": 43.62,
+      "score": 0.9796,
+      "source": 204,
+      "crop": 148,
+      "baseline": 148,
+      "identity": "7b8328499bf4e2ebb7e8922936c6e99d6ef0e55aa1684dc032c75a16444614dd",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 3,
+      "seconds": 43.64,
+      "score": 0.9716,
+      "source": 206,
+      "crop": 140,
+      "baseline": 140,
+      "identity": "123ef1f0966e1c7ba0683e52fb8a856420561fd870e86ba453e13d65edbbe263",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 4,
+      "seconds": 43.66,
+      "score": 0.9756,
+      "source": 205,
+      "crop": 144,
+      "baseline": 144,
+      "identity": "f625d46fd5f029161a20efa8693f4d8f9cbc609994667983967a8ae36ae03b70",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 5,
+      "seconds": 43.68,
+      "score": 0.9721,
+      "source": 207,
+      "crop": 136,
+      "baseline": 136,
+      "identity": "674c6e0597653e35478c032dbf84b8232361b3a58fb12a8c925877f60c0d4d13",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 6,
+      "seconds": 43.7,
+      "score": 0.9682,
+      "source": 206,
+      "crop": 140,
+      "baseline": 140,
+      "identity": "123ef1f0966e1c7ba0683e52fb8a856420561fd870e86ba453e13d65edbbe263",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 7,
+      "seconds": 43.72,
+      "score": 0.9723,
+      "source": 208,
+      "crop": 132,
+      "baseline": 132,
+      "identity": "4c7d477d10f41bfe8710173bf056ae6541e569aeb2b0e0aadeaac5ac3e7c31ba",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 8,
+      "seconds": 43.74,
+      "score": 0.9664,
+      "source": 207,
+      "crop": 136,
+      "baseline": 136,
+      "identity": "674c6e0597653e35478c032dbf84b8232361b3a58fb12a8c925877f60c0d4d13",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 9,
+      "seconds": 43.76,
+      "score": 0.9765,
+      "source": 209,
+      "crop": 128,
+      "baseline": 128,
+      "identity": "63ae6c973b8129931d312efd903e144de023ddeff5f64f3083b31472f09a00c0",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 10,
+      "seconds": 43.78,
+      "score": 0.9683,
+      "source": 208,
+      "crop": 132,
+      "baseline": 132,
+      "identity": "4c7d477d10f41bfe8710173bf056ae6541e569aeb2b0e0aadeaac5ac3e7c31ba",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 11,
+      "seconds": 43.8,
+      "score": 0.9818,
+      "source": 210,
+      "crop": 124,
+      "baseline": 124,
+      "identity": "69ab425980de40b87ddaaf01e50427e0ca6ecebb079ec5f0a20befc396be1674",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 12,
+      "seconds": 43.82,
+      "score": 0.9744,
+      "source": 209,
+      "crop": 128,
+      "baseline": 128,
+      "identity": "63ae6c973b8129931d312efd903e144de023ddeff5f64f3083b31472f09a00c0",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 13,
+      "seconds": 43.84,
+      "score": 0.9758,
+      "source": 211,
+      "crop": 120,
+      "baseline": 120,
+      "identity": "a80c51722fbee4fee3aab9dc3a16299863f42f32ecf264656daeaeabcde941ec",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 14,
+      "seconds": 43.86,
+      "score": 0.9741,
+      "source": 210,
+      "crop": 124,
+      "baseline": 124,
+      "identity": "69ab425980de40b87ddaaf01e50427e0ca6ecebb079ec5f0a20befc396be1674",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 15,
+      "seconds": 43.88,
+      "score": 0.9858,
+      "source": 212,
+      "crop": 116,
+      "baseline": 116,
+      "identity": "b9df0dd46e2006abe3d58232f99ad48665c7eaa92586f88b18b267d5c9da4432",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 16,
+      "seconds": 43.9,
+      "score": 0.9698,
+      "source": 211,
+      "crop": 120,
+      "baseline": 120,
+      "identity": "a80c51722fbee4fee3aab9dc3a16299863f42f32ecf264656daeaeabcde941ec",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 17,
+      "seconds": 43.92,
+      "score": 0.9751,
+      "source": 213,
+      "crop": 112,
+      "baseline": 112,
+      "identity": "73f539e78f87db2467c675645bbc3d32051772e958733665776c3711155104a8",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 18,
+      "seconds": 43.94,
+      "score": 0.9819,
+      "source": 212,
+      "crop": 116,
+      "baseline": 116,
+      "identity": "b9df0dd46e2006abe3d58232f99ad48665c7eaa92586f88b18b267d5c9da4432",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 19,
+      "seconds": 43.96,
+      "score": 0.9755,
+      "source": 214,
+      "crop": 108,
+      "baseline": 108,
+      "identity": "a07cc923fd70e4c55bf6e8d499381d7a281c0a3d568891ba6bf7d41bd10ae02f",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 20,
+      "seconds": 43.98,
+      "score": 0.9662,
+      "source": 213,
+      "crop": 112,
+      "baseline": 112,
+      "identity": "73f539e78f87db2467c675645bbc3d32051772e958733665776c3711155104a8",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 21,
+      "seconds": 44.0,
+      "score": 0.974,
+      "source": 215,
+      "crop": 104,
+      "baseline": 104,
+      "identity": "7a82f182addf18ea2cb5b4014c0290d88722c8769141e0c558033ed9a8f6a3d8",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 22,
+      "seconds": 44.02,
+      "score": 0.9685,
+      "source": 214,
+      "crop": 108,
+      "baseline": 108,
+      "identity": "a07cc923fd70e4c55bf6e8d499381d7a281c0a3d568891ba6bf7d41bd10ae02f",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 23,
+      "seconds": 44.04,
+      "score": 0.974,
+      "source": 216,
+      "crop": 100,
+      "baseline": 100,
+      "identity": "13e2e30a523a7178074ee725c497cdfd0846f6b4b3e131acd2b88556cf13eb17",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 24,
+      "seconds": 44.06,
+      "score": 0.9664,
+      "source": 215,
+      "crop": 104,
+      "baseline": 104,
+      "identity": "7a82f182addf18ea2cb5b4014c0290d88722c8769141e0c558033ed9a8f6a3d8",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 25,
+      "seconds": 44.08,
+      "score": 0.9715,
+      "source": 217,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "200d74487ddc44400f3abdcaa4d90e5315b6055906536cc2911542f665d663a8",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 26,
+      "seconds": 44.1,
+      "score": 0.9618,
+      "source": 216,
+      "crop": 100,
+      "baseline": 100,
+      "identity": "13e2e30a523a7178074ee725c497cdfd0846f6b4b3e131acd2b88556cf13eb17",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 27,
+      "seconds": 44.12,
+      "score": 0.9695,
+      "source": 218,
+      "crop": 92,
+      "baseline": 92,
+      "identity": "2d0216b49b0df1f37661a8494a6437a34d2887d6cee24fdf81d76a5a00c7d9db",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 28,
+      "seconds": 44.14,
+      "score": 0.9587,
+      "source": 217,
+      "crop": 96,
+      "baseline": 96,
+      "identity": "200d74487ddc44400f3abdcaa4d90e5315b6055906536cc2911542f665d663a8",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 29,
+      "seconds": 44.16,
+      "score": 0.9649,
+      "source": 219,
+      "crop": 88,
+      "baseline": 88,
+      "identity": "cb68780b547b7657680d373fb8d36dbc01c6c62b3812a1d0a73411eb1ef68529",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 30,
+      "seconds": 44.18,
+      "score": 0.9553,
+      "source": 218,
+      "crop": 92,
+      "baseline": 92,
+      "identity": "2d0216b49b0df1f37661a8494a6437a34d2887d6cee24fdf81d76a5a00c7d9db",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 31,
+      "seconds": 44.2,
+      "score": 0.9722,
+      "source": 220,
+      "crop": 84,
+      "baseline": 84,
+      "identity": "bc12c4243b5483ef852cda5bc6d0d32c1663b70e24a0adf44c58ee66ba1729ea",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 32,
+      "seconds": 44.22,
+      "score": 0.9483,
+      "source": 219,
+      "crop": 88,
+      "baseline": 88,
+      "identity": "cb68780b547b7657680d373fb8d36dbc01c6c62b3812a1d0a73411eb1ef68529",
+      "reference": "pal_positions.json"
+    },
+    {
+      "field": 34,
+      "seconds": 44.26,
+      "score": 0.9667,
+      "source": 220,
+      "crop": 84,
+      "baseline": 84,
+      "identity": "bc12c4243b5483ef852cda5bc6d0d32c1663b70e24a0adf44c58ee66ba1729ea",
+      "reference": "pal_positions.json"
+    }
+  ]
+}

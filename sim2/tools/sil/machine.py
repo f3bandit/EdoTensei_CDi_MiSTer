@@ -1,4 +1,5 @@
 import sys
+import os
 from pathlib import Path
 from collections import deque
 from contextlib import contextmanager
@@ -12,6 +13,32 @@ else:
     from eventscript import *
 
 import tempfile
+import signal
+
+
+def run_until_uart(command, *, cwd, stdout, stderr, uart_path, marker):
+    """Stop gracefully after a fresh UART marker, preserving final RAM dumps."""
+    if not marker:
+        raise ValueError("UART stop marker must not be empty")
+    marker = marker.encode() if isinstance(marker, str) else marker
+    # Machine IDs are reused. An old capture's marker must never stop a new run.
+    uart_path.unlink(missing_ok=True)
+    with subprocess.Popen(command, cwd=cwd, stdout=stdout, stderr=stderr) as child:
+        while child.poll() is None:
+            if uart_path.exists() and marker in uart_path.read_bytes():
+                try:
+                    child.send_signal(signal.SIGINT)
+                except ProcessLookupError:
+                    pass
+                break
+            try:
+                child.wait(timeout=0.25)
+            except subprocess.TimeoutExpired:
+                pass
+        returncode = child.wait()
+    if not uart_path.exists() or marker not in uart_path.read_bytes():
+        raise ValueError(f"simulator exited before UART marker {marker!r}")
+    return subprocess.CompletedProcess(command, returncode)
 
 
 class _ThreadLocalStdout:
@@ -81,7 +108,7 @@ def release_machine(index):
         if index in _available_machines:
             raise ValueError(f"machine {index} is already available")
         _available_machines.append(index)
-        print(f"Machine {index} is released")
+        print(f"Machine {index} is released", flush=True)
         _machine_condition.notify()
 
 
@@ -166,6 +193,7 @@ class Machine:
         save_on_first_cd_access=None,
         save_at_frame=None,
         max_frames=DEFAULT_MAX_FRAMES,
+        stop_on_uart=None,
     ):
         """Start a simulator asynchronously and call callback(self) on success.
 
@@ -175,7 +203,7 @@ class Machine:
         """
         if self.thread is not None:
             raise RuntimeError("a Machine represents one run; create another Machine")
-        sim_dir = Path(__file__).parent.parent.parent
+        sim_dir = Path(__file__).resolve().parents[2]
         if save_at_frame is not None:
             try:
                 save_frame, save_path = save_at_frame
@@ -194,7 +222,8 @@ class Machine:
                 self.machine_index = machine_index
                 with _jobs_condition:
                     _graph_jobs[job_id]["machine"] = machine_index
-                command = [sim_dir / "obj_dir" / "Vemu", str(machine_index), "--auto"]
+                build_dir = sim_dir / Path(os.environ.get("SIM_BUILD_DIR", "obj_dir"))
+                command = [build_dir / "Vemu", str(machine_index), "--auto"]
 
                 if disc_image is not None:
                     command.extend(("--image", str(disc_image)))
@@ -220,6 +249,10 @@ class Machine:
                     save_at_frame,
                     max_frames,
                 )
+                if stop_on_uart is not None:
+                    termination = (
+                        f"UART marker {stop_on_uart!r}; watchdog {max_frames} frames"
+                    )
                 with _jobs_condition:
                     _graph_jobs[job_id]["stop"] = termination
 
@@ -242,6 +275,7 @@ class Machine:
                     stderr_path = self.stderr_path = log_dir / "stderr.log"
                     self.analysis_path = log_dir / "analysis.log"
                     video_dir = self.output_dir = sim_dir / str(machine_index)
+                    video_dir.mkdir(parents=True, exist_ok=True)
 
                     def video_files():
                         return [
@@ -254,9 +288,10 @@ class Machine:
                     # output from an earlier run is excluded from this run's images.
                     before = {path: path.stat() for path in video_files()}
                     print(
-                        f"Run machine {machine_index}; stdout: {stdout_path}; stderr: {stderr_path} ({termination})"
+                        f"Run machine {machine_index}; stdout: {stdout_path}; stderr: {stderr_path} ({termination})",
+                        flush=True,
                     )
-                    print(f"  $ {command_text}")
+                    print(f"  $ {command_text}", flush=True)
                     started_at = time.monotonic()
                     with _jobs_condition:
                         _graph_jobs[job_id]["started_at"] = started_at
@@ -264,9 +299,22 @@ class Machine:
                         with stdout_path.open("w") as stdout_log, stderr_path.open(
                             "w"
                         ) as stderr_log:
-                            result = subprocess.run(
-                                command, cwd=sim_dir, stdout=stdout_log, stderr=stderr_log
-                            )
+                            if stop_on_uart is None:
+                                result = subprocess.run(
+                                    command,
+                                    cwd=sim_dir,
+                                    stdout=stdout_log,
+                                    stderr=stderr_log,
+                                )
+                            else:
+                                result = run_until_uart(
+                                    command,
+                                    cwd=sim_dir,
+                                    stdout=stdout_log,
+                                    stderr=stderr_log,
+                                    uart_path=video_dir / "uartlog",
+                                    marker=stop_on_uart,
+                                )
                     finally:
                         with _jobs_condition:
                             _graph_jobs[job_id]["finished_at"] = time.monotonic()

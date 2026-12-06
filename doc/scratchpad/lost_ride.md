@@ -140,6 +140,30 @@ They look like they come from the left side of the image, almost like the width 
 
 But the same is also present on real hardware.
 
+## Weird stutter even before the first pause and resume (an issue on real hardware since rev 23550149)
+
+After getting the timing of the window updates right and even writing a SIL test for it, it seems during actual
+gameplay, there is some stutter still. That is actually new. I'm not sure when that was introduced.
+The interesting part is that the stutter is absent during the SIL test in Verilator. It is only visible
+when running on the MiSTer, even when running the exact same test.
+
+    261005 88dcea0b  No stutter but weird speedup after resume. Also total frame desync with overlays. Frame skipping still present here.
+    ------ dbb9fa5b  No stutter. Only stutter after pause and resume like real machine.
+    ------ 3678b2a9  Stutters on FPGA
+    ------ a59880a0  Stutters on FPGA
+    261107 23550149  Stutter is occuring together with the timing fixes. Only on FPGA?
+    261113 f39a3ade  Still occuring. But there was also no change at that part.
+
+I did wonder if I had better versions in the past that peaked at this game
+
+    260829 Totally broken and too fast after resume
+    260810 Totally broken and too fast after resume
+    260720 Not too fast after resume, but out of sync and glitchy
+    260222 Not too fast after resume, but out of sync and glitchy (named the Lost Ride update)
+
+It seems not...
+
+    
 ## Error conditions
 
 ### Showing a weirdly side positioned footage without HUD after a fork

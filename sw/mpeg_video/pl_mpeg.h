@@ -956,7 +956,9 @@ static const uint32_t PLM_VIDEO_PICTURE_RATE_30MHZ[] = {
 	TICKS_30MHZ(0.0),
 };
 
-#define TICKS_90KHZ(x) (x ? 90000.0 / x : 100)
+// Round picture periods to the nearest 90 kHz tick instead of truncating.
+// Measurements from hardware show that 23.976 is more accurate this way
+#define TICKS_90KHZ(x) ((x) ? (uint32_t)(90000.0 / (x) + 0.5) : 100)
 static const uint32_t PLM_VIDEO_PICTURE_RATE_90KHZ[] = {
 	TICKS_90KHZ(0.000),
 	TICKS_90KHZ(23.976),

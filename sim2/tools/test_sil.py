@@ -3,12 +3,14 @@
 import argparse
 import html
 import json
+import shlex
 import subprocess
 import sys
 from pathlib import Path
 
 from sil import analysis
 from sil import machine as sil_machine
+from sil import uncover
 from sil.machine import (
     SilJobError,
     Machine,
@@ -18,6 +20,7 @@ from sil.machine import (
 )
 
 dry_run = False
+SIL_DOC_DIR = Path(__file__).resolve().parents[2] / "doc" / "sil"
 
 
 def write_job_graph(path):
@@ -87,17 +90,29 @@ def write_gantt_chart(path):
     for tick in range(6):
         x = label_width + timeline_width * tick / 5
         seconds = elapsed * tick / 5
-        svg.append(f'<line x1="{x:.1f}" y1="36" x2="{x:.1f}" y2="{height - 8}" stroke="#d1d5db"/>')
-        svg.append(f'<text x="{x:.1f}" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">{seconds:.1f}s</text>')
+        svg.append(
+            f'<line x1="{x:.1f}" y1="36" x2="{x:.1f}" y2="{height - 8}" stroke="#d1d5db"/>'
+        )
+        svg.append(
+            f'<text x="{x:.1f}" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">{seconds:.1f}s</text>'
+        )
     for row, job in enumerate(sorted(runs, key=lambda item: item["started_at"])):
         y = 44 + row * row_height
         start = label_width + timeline_width * (job["started_at"] - first) / elapsed
-        width = max(2, timeline_width * (job["finished_at"] - job["started_at"]) / elapsed)
+        width = max(
+            2, timeline_width * (job["finished_at"] - job["started_at"]) / elapsed
+        )
         duration = job["finished_at"] - job["started_at"]
         label = f'Machine {job.get("machine", "?")} · Job {job["job_id"]}: {job["callback"]}'
-        svg.append(f'<text x="12" y="{y + 16}" font-family="sans-serif" font-size="12">{html.escape(label)}</text>')
-        svg.append(f'<rect x="{start:.1f}" y="{y}" width="{width:.1f}" height="18" rx="3" fill="{colors.get(job["status"], "#93c5fd")}"/>')
-        svg.append(f'<text x="{start + width + 5:.1f}" y="{y + 14}" font-family="sans-serif" font-size="11">{duration:.2f}s</text>')
+        svg.append(
+            f'<text x="12" y="{y + 16}" font-family="sans-serif" font-size="12">{html.escape(label)}</text>'
+        )
+        svg.append(
+            f'<rect x="{start:.1f}" y="{y}" width="{width:.1f}" height="18" rx="3" fill="{colors.get(job["status"], "#93c5fd")}"/>'
+        )
+        svg.append(
+            f'<text x="{start + width + 5:.1f}" y="{y + 14}" font-family="sans-serif" font-size="11">{duration:.2f}s</text>'
+        )
     svg.append("</svg>")
     path.write_text("\n".join(svg) + "\n")
     print(f"SIL Gantt chart: {path.resolve()}")
@@ -126,6 +141,10 @@ def print_test_summary():
         )
         if job.get("error"):
             print(f"    {job['error']}")
+        if job.get("analysis_command"):
+            print(
+                f"    Re-run analysis: sh {shlex.quote(str(job['analysis_command']))}"
+            )
     print(
         f"Total: {len(jobs)} runs; {totals['complete']} passed, "
         f"{totals['validated']} validated, {totals['failed']} failed, "
@@ -135,22 +154,49 @@ def print_test_summary():
 
 
 def build_machine():
-    sim_dir = Path(__file__).parent.parent
-    subprocess.run(["bash", sim_dir / "produce_cdi_rom.sh"], check=True)
-    subprocess.run([sim_dir / "build_top.sh"], check=True)
+    sim_dir = Path(__file__).resolve().parents[1]
+    subprocess.run(["bash", sim_dir / "produce_cdi_rom.sh"], cwd=sim_dir, check=True)
+    subprocess.run([sim_dir / "build_top.sh"], cwd=sim_dir, check=True)
 
 
-def _run_analysis(machine, analyzer, name, **options):
+def _run_analysis(machine, analyzer, name, *, analysis_test=None, **options):
     """Keep dry-run policy in the runner; analysis only inspects real results."""
     if dry_run:
         print(f"{name}: analysis skipped during dry run")
         return
+    if machine.analysis_path is not None:
+        test = analysis_test or next(
+            key
+            for key, callback in ANALYSIS_TESTS.items()
+            if callback.__name__ == _graph_jobs[machine.job_id]["callback"]
+        )
+        command = [
+            sys.executable,
+            str(Path(__file__).resolve()),
+            "--analyze",
+            test,
+            "--output-dir",
+            str(machine.output_dir.resolve()),
+            "--log-dir",
+            str(machine.stdout_path.parent.resolve()),
+        ]
+        if options.get("transition_report") is not None:
+            command.extend(("--transition-report", str(options["transition_report"])))
+        if machine.images:
+            command.extend(("--frames", f"{min(machine.images)}:{max(machine.images)}"))
+        script = machine.analysis_path.parent / "analyze.sh"
+        script.write_text("#!/bin/sh\n" + shlex.join(command) + ' "$@"\n')
+        with _jobs_condition:
+            _graph_jobs[machine.job_id]["analysis_command"] = script.resolve()
     analyzer(machine, **options)
 
 
 def custom_lost_ride_no_pause_finish(machine):
     _run_analysis(
-        machine, analysis.check_lost_ride_arrow, "Custom Lost Ride without Pause"
+        machine,
+        analysis.check_lost_ride_arrow,
+        "Custom Lost Ride without Pause",
+        transition_report=getattr(machine, "transition_report", None),
     )
 
 
@@ -160,25 +206,46 @@ def custom_lost_ride_with_pause_finish(machine):
     )
 
 
+def lost_ride_cadence_finish(machine):
+    _run_analysis(machine, analysis.check_mpeg_cadence, "Lost Ride cadence measurement")
+
+
+def lost_ride_transition_finish(machine):
+    _run_analysis(
+        machine,
+        analysis.check_lost_ride_transition,
+        "Lost Ride hardware transition",
+        analysis_test="lost-ride-transition",
+    )
+
+
 def custom_lost_ride_game_reached(machine):
     print("Custom Lost Ride is now at start of gameplay")
     restore_state = "savestates/custom_lost_ride_game_reached.vls"
 
-    print("Explore a future without pauses")
-    Machine().run_machine(
-        custom_lost_ride_no_pause_finish,
-        disc_image="images/lostride_recomp.bin",
-        event_script="stimulus/lost_ride_recomp_no_pause.event",
-        restore_state=restore_state,
-    )
-
-    print("Explore a future with pausing")
-    Machine().run_machine(
-        custom_lost_ride_with_pause_finish,
-        disc_image="images/lostride_recomp.bin",
-        event_script="stimulus/lost_ride_recomp_with_pause.event",
-        restore_state=restore_state,
-    )
+    # The checkpoint follows the three initial wide pictures. Keep their strict
+    # check in the parent and pass its immutable report to the restored child.
+    # A parent failure must still schedule both child checks and remain a failure.
+    try:
+        lost_ride_transition_finish(machine)
+    finally:
+        child = Machine()
+        if not dry_run:
+            child.transition_report = (
+                machine.stdout_path.parent / "hardware-transition.json"
+            )
+        child.run_machine(
+            custom_lost_ride_no_pause_finish,
+            disc_image="images/lostride_recomp.bin",
+            event_script="stimulus/lost_ride_recomp_no_pause.event",
+            restore_state=restore_state,
+        )
+        Machine().run_machine(
+            custom_lost_ride_with_pause_finish,
+            disc_image="images/lostride_recomp.bin",
+            event_script="stimulus/lost_ride_recomp_with_pause.event",
+            restore_state=restore_state,
+        )
 
 
 def addams_family_seek(machine):
@@ -227,16 +294,47 @@ def sil_test_movingwindow2(machine):
     )
 
 
+def sil_test_uncover_normal(machine):
+    _run_analysis(machine, uncover.check_events, "Uncover normal", speed="normal")
+
+
+def sil_test_uncover_single(machine):
+    _run_analysis(machine, uncover.check_events, "Uncover single-step", speed="single")
+
+
+def run_uncover_tests(speed=None):
+    sim_dir = Path(__file__).resolve().parents[1]
+    for mode, callback in (
+        ("normal", sil_test_uncover_normal),
+        ("single", sil_test_uncover_single),
+    ):
+        if speed is not None and speed != mode:
+            continue
+        image = f"images/sil_test_uncover_{mode}.bin"
+        uncover.verify_image(mode, sim_dir / image)
+        # Cold boot with the installed ROM driver and an application-only capture.
+        # The 120-blank capture is unchanged. Allow the deferred UART report
+        # to drain at the same baud rate used by the physical player.
+        Machine().run_machine(
+            callback, disc_image=image, max_frames=1200, stop_on_uart="FMVTEST END"
+        )
+
+
 def addams_family_resume_from_slow_motion(machine):
     _run_analysis(
-        machine, analysis.check_addams_family_resume_from_slow_motion, "Addams Family Slow Motion Resume"
+        machine,
+        analysis.check_addams_family_resume_from_slow_motion,
+        "Addams Family Slow Motion Resume",
     )
 
 
 def addams_family_freeze_frame_and_resume(machine):
     _run_analysis(
-        machine, analysis.check_addams_family_freeze_frame_and_resume, "Addams Family Freeze Frame Resume"
+        machine,
+        analysis.check_addams_family_freeze_frame_and_resume,
+        "Addams Family Freeze Frame Resume",
     )
+
 
 def addams_family_slowmotion_reached(machine):
     restore_state = "savestates/cdi_addams_slow_motion_reached.vls"
@@ -304,10 +402,7 @@ def boot_save_state_ready(machine):
         custom_lost_ride_game_reached,
         disc_image="images/lostride_recomp.bin",
         event_script="stimulus/lost_ride_recomp_no_pause.event",
-        save_at_frame=(
-            1120,
-            "savestates/custom_lost_ride_game_reached.vls",
-        ),
+        save_at_frame=(1120, "savestates/custom_lost_ride_game_reached.vls"),
         restore_state=restore_state,
     )
 
@@ -354,11 +449,14 @@ def boot_save_state_ready(machine):
         restore_state=restore_state,
         max_frames=600,
     )
+    run_uncover_tests()
 
 
 # Only expose callbacks with implemented analysis, not callbacks that schedule
 # more simulator jobs or placeholders that would report success without checks.
 ANALYSIS_TESTS = {
+    "lost-ride-transition": lost_ride_transition_finish,
+    "lost-ride-cadence": lost_ride_cadence_finish,
     "lost-ride-no-pause": custom_lost_ride_no_pause_finish,
     "lost-ride-with-pause": custom_lost_ride_with_pause_finish,
     "addams-seek": addams_family_seek,
@@ -371,6 +469,8 @@ ANALYSIS_TESTS = {
     "secret-of-nimh-alt": secret_of_nimh_alt,
     "movingwindow1": sil_test_movingwindow1,
     "movingwindow2": sil_test_movingwindow2,
+    "uncover-normal": sil_test_uncover_normal,
+    "uncover-single": sil_test_uncover_single,
 }
 
 
@@ -390,25 +490,22 @@ def main():
     global dry_run
     parser = argparse.ArgumentParser()
     parser.add_argument(
+        "--test",
+        choices=(
+            "lost-ride-transition",
+            "lost-ride-cadence",
+            "lost-ride-no-pause",
+            "lost-ride-with-pause",
+            "uncover",
+            "uncover-normal",
+            "uncover-single",
+        ),
+        help="run a focused Lost Ride or Uncover control instead of the default job graph",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="validate the SIL job graph without running Vemu",
-    )
-    parser.add_argument(
-        "--graph",
-        type=Path,
-        nargs="?",
-        const=Path("/tmp/sil-graph.svg"),
-        default=Path("/tmp/sil-graph.svg"),
-        help="destination for the always-generated graph (.svg via Graphviz, otherwise DOT); default: /tmp/sil-graph.svg",
-    )
-    parser.add_argument(
-        "--gantt",
-        type=Path,
-        nargs="?",
-        const=Path("/tmp/sil-gantt.svg"),
-        default=Path("/tmp/sil-gantt.svg"),
-        help="destination for the always-generated SVG timeline of Vemu runs; default: /tmp/sil-gantt.svg",
     )
     parser.add_argument(
         "--analyze",
@@ -421,13 +518,27 @@ def main():
         help="directory containing video frames and/or stdout.log, stderr.log",
     )
     parser.add_argument(
+        "--log-dir",
+        type=Path,
+        help="separate directory containing stdout.log and stderr.log for manual analysis",
+    )
+    parser.add_argument(
         "--frames",
         type=parse_frame_range,
         metavar="FIRST:LAST",
         help="inclusive video frame range for manual analysis",
     )
+    parser.add_argument(
+        "--transition-report",
+        type=Path,
+        help="passing parent Lost Ride transition report for a checkpoint-restored no-pause capture",
+    )
     args = parser.parse_args()
+    if args.transition_report is not None and args.analyze != "lost-ride-no-pause":
+        parser.error("--transition-report requires --analyze lost-ride-no-pause")
     if args.analyze:
+        if args.test:
+            parser.error("--test cannot be combined with --analyze")
         if args.output_dir is None:
             parser.error("--analyze requires --output-dir")
         if args.dry_run:
@@ -447,6 +558,10 @@ def main():
             }
         try:
             machine = Machine.from_output_dir(args.output_dir, args.frames)
+            machine.transition_report = args.transition_report
+            if args.log_dir is not None:
+                machine.stdout_path = args.log_dir.resolve() / "stdout.log"
+                machine.stderr_path = args.log_dir.resolve() / "stderr.log"
             print(f"Analyze {args.analyze}: {machine.output_dir}", flush=True)
             ANALYSIS_TESTS[args.analyze](machine)
             with _jobs_condition:
@@ -462,11 +577,15 @@ def main():
             return 1
         finally:
             print_test_summary()
-            write_job_graph(args.graph)
-            write_gantt_chart(args.gantt)
+            write_job_graph(SIL_DOC_DIR / "sil-graph.svg")
+            write_gantt_chart(SIL_DOC_DIR / "sil-gantt.svg")
         return 0
-    if args.output_dir is not None or args.frames is not None:
-        parser.error("--output-dir and --frames require --analyze")
+    if (
+        args.output_dir is not None
+        or args.log_dir is not None
+        or args.frames is not None
+    ):
+        parser.error("--output-dir, --log-dir and --frames require --analyze")
     dry_run = args.dry_run
     sil_machine.dry_run = dry_run
 
@@ -474,20 +593,35 @@ def main():
         if not dry_run:
             build_machine()
 
-        Machine().run_machine(
-            boot_save_state_ready,
-            save_on_first_cd_access="savestates/cdi_after_boot.vls",
-            max_frames=200,
-        )
-        
+        if args.test and args.test.startswith("uncover"):
+            run_uncover_tests(
+                args.test.removeprefix("uncover-") if args.test != "uncover" else None
+            )
+        elif args.test:
+            Machine().run_machine(
+                ANALYSIS_TESTS[args.test],
+                disc_image="images/lostride_recomp.bin",
+                event_script=(
+                    "stimulus/lost_ride_recomp_with_pause.event"
+                    if args.test == "lost-ride-with-pause"
+                    else "stimulus/lost_ride_recomp_no_pause.event"
+                ),
+            )
+        else:
+            Machine().run_machine(
+                boot_save_state_ready,
+                save_on_first_cd_access="savestates/cdi_after_boot.vls",
+                max_frames=200,
+            )
+
         if not wait_for_all():
             return 1
     finally:
         # Include failed runs even when validation aborts the dry run. Print the
         # summary first so a graph-rendering failure cannot hide test results.
         print_test_summary()
-        write_job_graph(args.graph)
-        write_gantt_chart(args.gantt)
+        write_job_graph(SIL_DOC_DIR / "sil-graph.svg")
+        write_gantt_chart(SIL_DOC_DIR / "sil-gantt.svg")
 
     print("Simulation has ended")
     return 0

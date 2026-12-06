@@ -16,7 +16,7 @@ fi
 CXXFLAGS="${CXXFLAGS:-} -march=native" verilator --top-module emu \
      "${debug_flags[@]}" \
      --savable \
-     --compiler-include ../save_serialize.h \
+     --compiler-include "$PWD/save_serialize.h" \
      -O2 -CFLAGS "$cpp_flags" \
      --cc --exe --build \
     --build-jobs 8 -LDFLAGS "-lpng" sim_top.cpp imgwrite.cpp -I../rtl \

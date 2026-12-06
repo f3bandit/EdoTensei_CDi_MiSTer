@@ -73,6 +73,8 @@ by emulation errors but are also present on the real machine.
     * Like on real hardware. I don't know what they were thinking.
   * The gameplay stutters after resuming from pause
     * This happens on real hardware as well. The cause is yet unknown
+  * When rocks are falling on the track, the sound effect seems to be "crackly"
+    * Yes, on real hardware as well. I don't know what went wrong here.
   * On forks in the road, the screen shifts horizontally and the game seems to glitch for some seconds before repeating the last segment
     * This issue is present on real hardware, but should be absent on MiSTer right now. If not, create an issue please
 * During the intro of "The Ultimate Noah's Ark", the Mike Wilks artwork has repeated pixels on the bottom and right edge.
@@ -98,5 +100,7 @@ by emulation errors but are also present on the real machine.
   * After a while in the frozen state, the PBC is overwritten with rainbow graphics, followed by a crash and reboot
   * This is a bug in "Edison 1.2", the/a movie player of the authoring kit for "CD-i Digital Video"
   * Present on real hardware as well and a result of a race condition
+* "Christmas Country" is running slow on NTSC / 60 Hz
+  * Yes, on real hardware as well. This might be an oversight by the developer.
 
  
