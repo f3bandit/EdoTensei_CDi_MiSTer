@@ -328,12 +328,17 @@ class CDi {
         write_bmp_frames = true;
     }
 
+    void EnableVmpegAudioCapture() {
+        capture_vmpeg_audio = true;
+    }
+
   private:
     RiscVStackAnalyzer worker_stack_analysis;
     RiscVStackAnalyzer decoder_stack_analysis;
 
     FILE *f_audio_left{nullptr};
     FILE *f_audio_right{nullptr};
+    bool capture_vmpeg_audio{false};
     FILE *f_fma{nullptr};
     FILE *f_fma_mp2{nullptr};
 
@@ -1722,9 +1727,14 @@ class CDi {
         }
 
         // Simulate Audio
-        if (dut.rootp->emu__DOT__cditop__DOT__cdic_inst__DOT__sample_tick) {
-            int16_t sample_l = dut.rootp->emu__DOT__cditop__DOT__cdic_inst__DOT__adpcm__DOT__fifo_out_left;
-            int16_t sample_r = dut.rootp->emu__DOT__cditop__DOT__cdic_inst__DOT__adpcm__DOT__fifo_out_right;
+        if (capture_vmpeg_audio ? dut.rootp->emu__DOT__cditop__DOT__sample_tick44
+                                : dut.rootp->emu__DOT__cditop__DOT__cdic_inst__DOT__sample_tick) {
+            int16_t sample_l = capture_vmpeg_audio
+                                   ? dut.rootp->emu__DOT__cditop__DOT__mpeg_audio_left
+                                   : dut.rootp->emu__DOT__cditop__DOT__cdic_inst__DOT__adpcm__DOT__fifo_out_left;
+            int16_t sample_r = capture_vmpeg_audio
+                                   ? dut.rootp->emu__DOT__cditop__DOT__mpeg_audio_right
+                                   : dut.rootp->emu__DOT__cditop__DOT__cdic_inst__DOT__adpcm__DOT__fifo_out_right;
             fwrite(&sample_l, 2, 1, f_audio_left);
             fwrite(&sample_r, 2, 1, f_audio_right);
         }
@@ -2123,6 +2133,7 @@ int main(int argc, char **argv) {
     bool autoplay{false};
     bool write_bmp_frames{false};
     bool cpu_starvation{false};
+    bool capture_vmpeg_audio{false};
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--events") == 0) {
@@ -2202,6 +2213,19 @@ int main(int argc, char **argv) {
             autoplay = true;
         } else if (strcmp(argv[i], "--cpu-starvation") == 0) {
             cpu_starvation = true;
+        } else if (strcmp(argv[i], "--audio-source") == 0) {
+            if (++i == argc) {
+                fprintf(stderr, "--audio-source requires cdic or vmpeg\n");
+                return 1;
+            }
+            if (strcmp(argv[i], "cdic") == 0) {
+                capture_vmpeg_audio = false;
+            } else if (strcmp(argv[i], "vmpeg") == 0) {
+                capture_vmpeg_audio = true;
+            } else {
+                fprintf(stderr, "Invalid audio source: %s (expected cdic or vmpeg)\n", argv[i]);
+                return 1;
+            }
         } else if (strcmp(argv[i], "--bmp") == 0) {
             write_bmp_frames = true;
         } else if (strcmp(argv[i], "--help") == 0) {
@@ -2209,7 +2233,8 @@ int main(int argc, char **argv) {
                     "Usage: %s [machine] [--image path] [--auto] [--png] [--events script] [--udp port] [--load-state "
                     "file] "
                     "[--save-at-frame frame file] [--max-frames count] [--save-at-lba lba file] "
-                    "[--save-on-first-cd-access file] [--cpu-starvation]\n",
+                    "[--save-on-first-cd-access file] [--cpu-starvation] "
+                    "[--audio-source cdic|vmpeg] (default: cdic)\n",
                     argv[0]);
             return 0;
         } else if (positional_arguments++ == 0) {
@@ -2293,6 +2318,9 @@ int main(int argc, char **argv) {
 
     if (write_bmp_frames)
         machine.EnableBmpFrames();
+
+    if (capture_vmpeg_audio)
+        machine.EnableVmpegAudioCapture();
 
     if (event_script && !machine.ReplaceInputEventsFromScript(event_script))
         return 1;

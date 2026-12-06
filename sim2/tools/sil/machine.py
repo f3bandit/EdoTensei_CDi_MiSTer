@@ -195,12 +195,14 @@ class Machine:
         max_frames=DEFAULT_MAX_FRAMES,
         stop_on_uart=None,
         cpu_starvation=False,
+        audio_source="cdic",
     ):
         """Start a simulator asynchronously and call callback(self) on success.
 
         save_at_frame must be a (frame, state_path) pair. max_frames is a
         non-zero frame watchdog. Call wait_for_all() after scheduling work to
         surface any failed simulator process or callback.
+        audio_source selects CDIC or VMPEG stereo PCM capture; VMPEG is 44.1 kHz.
         """
         if self.thread is not None:
             raise RuntimeError("a Machine represents one run; create another Machine")
@@ -214,6 +216,8 @@ class Machine:
                 ) from error
         if max_frames <= 0:
             raise ValueError("max_frames must be positive")
+        if audio_source not in ("cdic", "vmpeg"):
+            raise ValueError("audio_source must be cdic or vmpeg")
 
         def worker():
             machine_index = None
@@ -227,6 +231,8 @@ class Machine:
                 command = [build_dir / "Vemu", str(machine_index), "--auto"]
                 if cpu_starvation:
                     command.append("--cpu-starvation")
+                if audio_source != "cdic":
+                    command.extend(("--audio-source", audio_source))
 
                 if disc_image is not None:
                     command.extend(("--image", str(disc_image)))
