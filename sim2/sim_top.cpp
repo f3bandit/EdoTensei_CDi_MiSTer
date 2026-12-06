@@ -330,6 +330,7 @@ class CDi {
 
     void EnableVmpegAudioCapture() {
         capture_vmpeg_audio = true;
+        printf("AV start ticks=%lu samples=0\n", time30mhz);
     }
 
   private:
@@ -339,6 +340,7 @@ class CDi {
     FILE *f_audio_left{nullptr};
     FILE *f_audio_right{nullptr};
     bool capture_vmpeg_audio{false};
+    uint64_t captured_audio_samples{0};
     FILE *f_fma{nullptr};
     FILE *f_fma_mp2{nullptr};
 
@@ -1698,6 +1700,9 @@ class CDi {
                                      : !WriteRgbPng(filename, width, height, 4, output_image))
                     abort();
                 printf("Written video_%03d.%s\n", frame_index, write_bmp_frames ? "bmp" : "png");
+                if (capture_vmpeg_audio)
+                    printf("AV field=%u ticks=%lu samples=%lu\n", frame_index, time30mhz,
+                           captured_audio_samples);
                 // printf("We are at time30mhz=%ld\n", time30mhz);
 
                 uint32_t mpeg_frequency = mpeg_clk_calc_ticks * 30 / mpeg_clk_calc_ticks30;
@@ -1737,6 +1742,7 @@ class CDi {
                                    : dut.rootp->emu__DOT__cditop__DOT__cdic_inst__DOT__adpcm__DOT__fifo_out_right;
             fwrite(&sample_l, 2, 1, f_audio_left);
             fwrite(&sample_r, 2, 1, f_audio_right);
+            captured_audio_samples++;
         }
 
         if (dut.rootp->emu__DOT__cditop__DOT__vmpeg_inst__DOT__video__DOT__expose_frame_struct_adr) {

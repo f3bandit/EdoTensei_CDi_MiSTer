@@ -11,6 +11,7 @@ from pathlib import Path
 from sil import analysis
 from sil import machine as sil_machine
 from sil import uncover
+from sil import audio_video_sync
 from sil.machine import (
     SilJobError,
     Machine,
@@ -306,6 +307,22 @@ def sil_test_uncover_alltabs(machine):
     _run_analysis(machine, uncover.check_alltabs, "Uncover alltabs BUF abort")
 
 
+def sil_test_audio_video_sync(machine):
+    _run_analysis(machine, audio_video_sync.check, "Audio/video sync card")
+
+
+def run_audio_video_sync_test():
+    image = "images/sil_test_audio_video_sync.bin"
+    audio_video_sync.verify_image(Path(__file__).resolve().parents[1] / image)
+    Machine().run_machine(
+        sil_test_audio_video_sync,
+        disc_image=image,
+        max_frames=360,
+        cpu_starvation=True,
+        audio_source="vmpeg",
+    )
+
+
 def run_uncover_tests(speed=None):
     sim_dir = Path(__file__).resolve().parents[1]
     for mode, callback in (
@@ -459,6 +476,7 @@ def boot_save_state_ready(machine):
         max_frames=600,
     )
     run_uncover_tests()
+    run_audio_video_sync_test()
 
 
 # Only expose callbacks with implemented analysis, not callbacks that schedule
@@ -481,6 +499,7 @@ ANALYSIS_TESTS = {
     "uncover-normal": sil_test_uncover_normal,
     "uncover-single": sil_test_uncover_single,
     "uncover-alltabs": sil_test_uncover_alltabs,
+    "audio-video-sync": sil_test_audio_video_sync,
 }
 
 
@@ -510,8 +529,9 @@ def main():
             "uncover-normal",
             "uncover-single",
             "uncover-alltabs",
+            "audio-video-sync",
         ),
-        help="run a focused Lost Ride or Uncover control instead of the default job graph",
+        help="run a focused test instead of the default job graph",
     )
     parser.add_argument(
         "--dry-run",
@@ -604,7 +624,9 @@ def main():
         if not dry_run:
             build_machine()
 
-        if args.test and args.test.startswith("uncover"):
+        if args.test == "audio-video-sync":
+            run_audio_video_sync_test()
+        elif args.test and args.test.startswith("uncover"):
             run_uncover_tests(
                 args.test.removeprefix("uncover-") if args.test != "uncover" else None
             )
