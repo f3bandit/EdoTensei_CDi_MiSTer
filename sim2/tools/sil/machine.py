@@ -194,6 +194,7 @@ class Machine:
         save_at_frame=None,
         max_frames=DEFAULT_MAX_FRAMES,
         stop_on_uart=None,
+        cpu_starvation=False,
     ):
         """Start a simulator asynchronously and call callback(self) on success.
 
@@ -224,6 +225,8 @@ class Machine:
                     _graph_jobs[job_id]["machine"] = machine_index
                 build_dir = sim_dir / Path(os.environ.get("SIM_BUILD_DIR", "obj_dir"))
                 command = [build_dir / "Vemu", str(machine_index), "--auto"]
+                if cpu_starvation:
+                    command.append("--cpu-starvation")
 
                 if disc_image is not None:
                     command.extend(("--image", str(disc_image)))

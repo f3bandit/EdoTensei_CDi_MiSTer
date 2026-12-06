@@ -102,5 +102,7 @@ by emulation errors but are also present on the real machine.
   * Present on real hardware as well and a result of a race condition
 * "Christmas Country" is running slow on NTSC / 60 Hz
   * Yes, on real hardware as well. This might be an oversight by the developer.
+* "Nobelia" - When the game switches to another song, the music seems to stutter
+  * Yes, on real hardware as well. This might be an oversight by the developer.
 
- 
+

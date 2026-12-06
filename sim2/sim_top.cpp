@@ -2122,6 +2122,7 @@ int main(int argc, char **argv) {
     int positional_arguments = 0;
     bool autoplay{false};
     bool write_bmp_frames{false};
+    bool cpu_starvation{false};
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--events") == 0) {
@@ -2199,6 +2200,8 @@ int main(int argc, char **argv) {
             udp_port = static_cast<uint16_t>(port);
         } else if (strcmp(argv[i], "--auto") == 0) {
             autoplay = true;
+        } else if (strcmp(argv[i], "--cpu-starvation") == 0) {
+            cpu_starvation = true;
         } else if (strcmp(argv[i], "--bmp") == 0) {
             write_bmp_frames = true;
         } else if (strcmp(argv[i], "--help") == 0) {
@@ -2206,7 +2209,7 @@ int main(int argc, char **argv) {
                     "Usage: %s [machine] [--image path] [--auto] [--png] [--events script] [--udp port] [--load-state "
                     "file] "
                     "[--save-at-frame frame file] [--max-frames count] [--save-at-lba lba file] "
-                    "[--save-on-first-cd-access file]\n",
+                    "[--save-on-first-cd-access file] [--cpu-starvation]\n",
                     argv[0]);
             return 0;
         } else if (positional_arguments++ == 0) {
@@ -2301,6 +2304,11 @@ int main(int argc, char **argv) {
         fprintf(stderr, "Autoplay enabled!\n");
     } else {
         fprintf(stderr, "Autoplay disabled!\n");
+    }
+
+    if (cpu_starvation) {
+        machine.dut.rootp->emu__DOT__config_disable_cpu_starve = 0;
+        fprintf(stderr, "CPU starvation enabled for this run\n");
     }
 
     while (status == 0 && !Verilated::gotFinish()) {

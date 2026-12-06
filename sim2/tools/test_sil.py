@@ -302,21 +302,30 @@ def sil_test_uncover_single(machine):
     _run_analysis(machine, uncover.check_events, "Uncover single-step", speed="single")
 
 
+def sil_test_uncover_alltabs(machine):
+    _run_analysis(machine, uncover.check_alltabs, "Uncover alltabs BUF abort")
+
+
 def run_uncover_tests(speed=None):
     sim_dir = Path(__file__).resolve().parents[1]
     for mode, callback in (
         ("normal", sil_test_uncover_normal),
         ("single", sil_test_uncover_single),
+        ("alltabs", sil_test_uncover_alltabs),
     ):
         if speed is not None and speed != mode:
             continue
         image = f"images/sil_test_uncover_{mode}.bin"
         uncover.verify_image(mode, sim_dir / image)
         # Cold boot with the installed ROM driver and an application-only capture.
-        # The 120-blank capture is unchanged. Allow the deferred UART report
-        # to drain at the same baud rate used by the physical player.
+        # Stop on the completed serial summary, after the application freezes
+        # its observation window (120 blanks for t01, 80 for alltabs).
         Machine().run_machine(
-            callback, disc_image=image, max_frames=1200, stop_on_uart="FMVTEST END"
+            callback,
+            disc_image=image,
+            max_frames=600 if mode == "alltabs" else 1200,
+            stop_on_uart="ALLTABS END" if mode == "alltabs" else "FMVTEST END",
+            cpu_starvation=mode == "alltabs",
         )
 
 
@@ -471,6 +480,7 @@ ANALYSIS_TESTS = {
     "movingwindow2": sil_test_movingwindow2,
     "uncover-normal": sil_test_uncover_normal,
     "uncover-single": sil_test_uncover_single,
+    "uncover-alltabs": sil_test_uncover_alltabs,
 }
 
 
@@ -499,6 +509,7 @@ def main():
             "uncover",
             "uncover-normal",
             "uncover-single",
+            "uncover-alltabs",
         ),
         help="run a focused Lost Ride or Uncover control instead of the default job graph",
     )

@@ -25,7 +25,7 @@ def read_records(lines):
                 # before its first Written marker; bind that prelude to the
                 # actual first capture instead of silently assigning frame0.
                 for record in pending:
-                    record['capture_frame'] = int(capture[1])
+                    record["capture_frame"] = int(capture[1])
                     yield record
                 pending.clear()
                 first_capture_seen = True
@@ -38,14 +38,18 @@ def read_records(lines):
                 last_origin = origin
         if "FMV_CADENCE " not in line:
             continue
-        values = dict(part.split("=", 1) for part in line.split("FMV_CADENCE ", 1)[1].split())
+        values = dict(
+            part.split("=", 1) for part in line.split("FMV_CADENCE ", 1)[1].split()
+        )
         kind = values.pop("kind")
         record = {key: int(value) for key, value in values.items()}
         record.update(kind=kind, capture_frame=capture_frame)
         if last_origin is not None:
             record["origin_revision"] = origin_revision
         if record["cycle"] < previous_cycle:
-            raise ValueError("cadence cycles went backwards; analyze each simulator run separately")
+            raise ValueError(
+                "cadence cycles went backwards; analyze each simulator run separately"
+            )
         previous_cycle = record["cycle"]
         if first_capture_seen:
             yield record
@@ -79,7 +83,10 @@ def measure(records, frame_range=None, expected_hold=None):
                 tails.append(dict(previous, fields_at_least=held))
 
     for record in records:
-        if frame_range and not frame_range[0] <= record["capture_frame"] <= frame_range[1]:
+        if (
+            frame_range
+            and not frame_range[0] <= record["capture_frame"] <= frame_range[1]
+        ):
             continue
         samples += 1
         observations.append(record)
@@ -114,16 +121,24 @@ def measure(records, frame_range=None, expected_hold=None):
             previous = record
     finish_segment()
     if not samples:
-        raise ValueError("no FMV_CADENCE records in the requested range; rebuild with the cadence probe")
+        raise ValueError(
+            "no FMV_CADENCE records in the requested range; rebuild with the cadence probe"
+        )
     if not intervals:
-        raise ValueError("no consecutive normal-speed PIC events in the requested range")
+        raise ValueError(
+            "no consecutive normal-speed PIC events in the requested range"
+        )
     histogram = Counter(item["fields"] for item in intervals)
-    anomalies = [] if expected_hold is None else [
-        item for item in intervals if item["fields"] != expected_hold
-    ]
-    long_tails = [] if expected_hold is None else [
-        item for item in tails if item["fields_at_least"] > expected_hold
-    ]
+    anomalies = (
+        []
+        if expected_hold is None
+        else [item for item in intervals if item["fields"] != expected_hold]
+    )
+    long_tails = (
+        []
+        if expected_hold is None
+        else [item for item in tails if item["fields_at_least"] > expected_hold]
+    )
     return {
         "frame_range": frame_range,
         "presentations": presentations,
@@ -156,7 +171,12 @@ def measure_pan(records):
 
     def finish():
         if last_update is not None and last_scan is not None:
-            tails.append(dict(last_update, pictures_at_least=last_scan["picture"] - last_update["picture"]))
+            tails.append(
+                dict(
+                    last_update,
+                    pictures_at_least=last_scan["picture"] - last_update["picture"],
+                )
+            )
 
     for row in records:
         current_mode = (row["active"], row["sync"], row["slow"])
@@ -178,27 +198,47 @@ def measure_pan(records):
         elif previous is not None and horizontal(row) != horizontal(previous):
             if last_update is not None:
                 interval = {
-                    "start_frame": last_update["capture_frame"], "end_frame": row["capture_frame"],
+                    "start_frame": last_update["capture_frame"],
+                    "end_frame": row["capture_frame"],
                     "fields": row["field"] - last_update["field"],
                     "pictures": row["picture"] - last_update["picture"],
-                    "before": last_update, "after": row,
+                    "before": last_update,
+                    "after": row,
                 }
                 if "origin_revision" in last_update and "origin_revision" in row:
-                    interval["origin_requests"] = row["origin_revision"] - last_update["origin_revision"]
+                    interval["origin_requests"] = (
+                        row["origin_revision"] - last_update["origin_revision"]
+                    )
                 intervals.append(interval)
             last_update = row
         previous = last_scan = row
     finish()
     return {
         "intervals": intervals,
-        "step_fields": dict(sorted(Counter(item["fields"] for item in intervals).items())),
-        "step_pictures": dict(sorted(Counter(item["pictures"] for item in intervals).items())),
-        "anomalies": [item for item in intervals if item["pictures"] == 0 or
-                      (item["pictures"] > 1 and
-                       item.get("origin_requests", item["pictures"]) >= item["pictures"])],
-        "guest_pauses": [item for item in intervals if item["pictures"] > 1 and
-                         item.get("origin_requests", item["pictures"]) < item["pictures"]],
-        "long_trailing_holds": [item for item in tails if item["pictures_at_least"] > 1],
+        "step_fields": dict(
+            sorted(Counter(item["fields"] for item in intervals).items())
+        ),
+        "step_pictures": dict(
+            sorted(Counter(item["pictures"] for item in intervals).items())
+        ),
+        "anomalies": [
+            item
+            for item in intervals
+            if item["pictures"] == 0
+            or (
+                item["pictures"] > 1
+                and item.get("origin_requests", item["pictures"]) >= item["pictures"]
+            )
+        ],
+        "guest_pauses": [
+            item
+            for item in intervals
+            if item["pictures"] > 1
+            and item.get("origin_requests", item["pictures"]) < item["pictures"]
+        ],
+        "long_trailing_holds": [
+            item for item in tails if item["pictures_at_least"] > 1
+        ],
     }
 
 
@@ -219,8 +259,13 @@ def measure_scanout(records, expected_hold=None):
 
     def finish():
         if previous is not None and last is not None:
-            tails.append(dict(previous, fields_at_least=last["field"] - previous["field"] + 1,
-                              left_censored=not anchored))
+            tails.append(
+                dict(
+                    previous,
+                    fields_at_least=last["field"] - previous["field"] + 1,
+                    left_censored=not anchored,
+                )
+            )
 
     for row in records:
         current_mode = (row["active"], row["sync"], row["slow"])
@@ -238,36 +283,55 @@ def measure_scanout(records, expected_hold=None):
             continue
         scans += 1
         if last is not None and row["field"] != last["field"] + 1:
-            raise ValueError("missing or duplicate scan field; cannot measure scanout cadence")
-        identity = lambda item: (item["player_y"], item["player_timecode"], item["player_status"])
+            raise ValueError(
+                "missing or duplicate scan field; cannot measure scanout cadence"
+            )
+        identity = lambda item: (
+            item["player_y"],
+            item["player_timecode"],
+            item["player_status"],
+        )
         if previous is None:
             previous = row
         elif identity(row) != identity(previous):
             if anchored:
-                intervals.append({
-                    "start_frame": previous["capture_frame"], "end_frame": row["capture_frame"],
-                    "fields": row["field"] - previous["field"], "before": previous, "after": row,
-                })
+                intervals.append(
+                    {
+                        "start_frame": previous["capture_frame"],
+                        "end_frame": row["capture_frame"],
+                        "fields": row["field"] - previous["field"],
+                        "before": previous,
+                        "after": row,
+                    }
+                )
             previous = row
             anchored = True
         last = row
     finish()
     return {
         "scans": scans,
-        "hold_fields": dict(sorted(Counter(item["fields"] for item in intervals).items())),
+        "hold_fields": dict(
+            sorted(Counter(item["fields"] for item in intervals).items())
+        ),
         "intervals": intervals,
-        "anomalies": [] if expected_hold is None else [
-            item for item in intervals if item["fields"] != expected_hold
-        ],
+        "anomalies": (
+            []
+            if expected_hold is None
+            else [item for item in intervals if item["fields"] != expected_hold]
+        ),
         "trailing_holds": tails,
-        "long_trailing_holds": [] if expected_hold is None else [
-            item for item in tails if item["fields_at_least"] > expected_hold
-        ],
+        "long_trailing_holds": (
+            []
+            if expected_hold is None
+            else [item for item in tails if item["fields_at_least"] > expected_hold]
+        ),
     }
 
 
 def describe(report):
-    holds = ", ".join(f"{fields} fields: {count}" for fields, count in report["hold_fields"].items())
+    holds = ", ".join(
+        f"{fields} fields: {count}" for fields, count in report["hold_fields"].items()
+    )
     return (
         f"MPEG cadence: {report['presentations']} PIC events, "
         f"{report['selections']} selections; picture holds [{holds}]; "

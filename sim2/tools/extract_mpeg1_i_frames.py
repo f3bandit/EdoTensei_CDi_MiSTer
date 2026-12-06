@@ -69,10 +69,17 @@ def extract_i_frames(data: bytes) -> list[bytes]:
             # following picture/GOP/sequence start code.
             end = next_offset
             follow = index + 1
-            while follow < len(codes) and codes[follow][1] not in (0x00, 0xB3, 0xB8, 0xB7):
+            while follow < len(codes) and codes[follow][1] not in (
+                0x00,
+                0xB3,
+                0xB8,
+                0xB7,
+            ):
                 end = codes[follow + 1][0] if follow + 1 < len(codes) else len(data)
                 follow += 1
-            frames.append(sequence_header + gop_header + data[offset:end] + b"\x00\x00\x01\xB7")
+            frames.append(
+                sequence_header + gop_header + data[offset:end] + b"\x00\x00\x01\xb7"
+            )
 
     return frames
 
@@ -82,8 +89,16 @@ def write_png(frame_path: Path) -> None:
     png_path = frame_path.with_suffix(".png")
     result = subprocess.run(
         [
-            "ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(frame_path),
-            "-frames:v", "1", str(png_path),
+            "ffmpeg",
+            "-nostdin",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(frame_path),
+            "-frames:v",
+            "1",
+            str(png_path),
         ],
         capture_output=True,
         text=True,
@@ -97,17 +112,25 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Extract MPEG-1 I-pictures into .m1v files and matching PNG images."
     )
-    parser.add_argument("stream", type=Path, help="input MPEG-1 elementary video stream")
     parser.add_argument(
-        "output_dir", type=Path, nargs="?",
+        "stream", type=Path, help="input MPEG-1 elementary video stream"
+    )
+    parser.add_argument(
+        "output_dir",
+        type=Path,
+        nargs="?",
         help="destination directory (default: <stream-stem>_i_frames beside the input)",
     )
     args = parser.parse_args()
 
-    output_dir = args.output_dir or args.stream.with_name(f"{args.stream.stem}_i_frames")
+    output_dir = args.output_dir or args.stream.with_name(
+        f"{args.stream.stem}_i_frames"
+    )
     try:
         if shutil.which("ffmpeg") is None:
-            raise RuntimeError("FFmpeg is required to create PNG images but was not found in PATH")
+            raise RuntimeError(
+                "FFmpeg is required to create PNG images but was not found in PATH"
+            )
         data = args.stream.read_bytes()
         frames = extract_i_frames(data)
         if not frames:
