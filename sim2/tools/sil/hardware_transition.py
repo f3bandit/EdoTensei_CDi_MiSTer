@@ -92,6 +92,18 @@ def measure(video_dir, stdout_path, reference_path, frames=None, *, stderr_path=
     rows = []
     with stdout_path.open() as stream:
         records = list(read_records(stream))
+    if not any(record["kind"] == "scan" for record in records):
+        return dict(
+            valid=False,
+            issues=[
+                "missing FMV_CADENCE scan records; rebuild the simulator with "
+                "the simulation-only cadence probe and rerun the capture"
+            ],
+            matched_pictures=0,
+            matched_fields=0,
+            records=[],
+            reference=str(reference_path),
+        )
     for record in records:
         frame = record["capture_frame"]
         if record["kind"] != "scan" or not record.get("visible"):

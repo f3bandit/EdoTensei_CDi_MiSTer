@@ -224,6 +224,11 @@ def custom_lost_ride_game_reached(machine):
     print("Custom Lost Ride is now at start of gameplay")
     restore_state = "savestates/custom_lost_ride_game_reached.vls"
 
+    # Note about some quirks
+    # The frame 1094 has the cockpit and the intro at the same time. This happens on real hardware as well
+    # The frame 1096 has a black border on the right. This is happening on real hardware as well
+    # I keep this info around for later. This might be either a bug in the game, or caused by the instrumentation of the recompiled version
+
     # The checkpoint follows the three initial wide pictures. Keep their strict
     # check in the parent and pass its immutable report to the restored child.
     # A parent failure must still schedule both child checks and remain a failure.

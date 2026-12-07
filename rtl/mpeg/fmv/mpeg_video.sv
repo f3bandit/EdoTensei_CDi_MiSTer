@@ -1207,4 +1207,58 @@ module mpeg_video (
         .invalidate_latched_frame(reset_persistent_storage_clk_mpeg),
         .show_on_next_video_frame(show_on_next_video_frame_clkddr)
     );
+
+`ifdef VERILATOR
+    // Simulation-only observations consumed by the SIL cadence/window checks.
+    // These counters and records never participate in playback decisions.
+    longint unsigned cadence_cycle = 0;
+    longint unsigned cadence_field = 0;
+    longint unsigned cadence_picture = 0;
+    bit [28:0] cadence_y;
+    bit [31:0] cadence_timecode;
+    bit [7:0] cadence_status;
+    bit cadence_reset_q = 0;
+    bit cadence_active_q = 0;
+
+    task automatic cadence_record(input string kind);
+        $display(
+            "FMV_CADENCE kind=%s cycle=%0d field=%0d picture=%0d y=%0d timecode=%0d status=%0d active=%0d sync=%0d slow=%0d valid=%0d input=%0d decoder=%0d output=%0d dts_valid=%0d dts=%0d dclk=%0d error=%0d correction=%0d period=%0d top=%0d count=%0d player_y=%0d player_timecode=%0d player_status=%0d visible=%0d display_x=%0d display_y=%0d crop_x=%0d crop_y=%0d player_width=%0d player_height=%0d window_width=%0d window_height=%0d",
+            kind, cadence_cycle, cadence_field, cadence_picture, cadence_y, cadence_timecode,
+            cadence_status, playback_active, synchronous_playback, slow_motion, for_display_valid,
+            pictures_in_input_fifo, pictures_in_mpeg_decoder, pictures_in_output_fifo,
+            dts_fifo_out_valid_dts, $signed(dts_fifo_out), $signed(dclk),
+            $signed(display_dts_desync), $signed(display_dts_desync_q), frame_period,
+            frame_period_top, playback_frame_cnt, frameplayer.latched_frame.y_adr,
+            frameplayer.latched_frame.timecode, frameplayer.latched_frame.video_status,
+            frameplayer.fetch_and_show_frame_clkvideo, display_offset_x, display_offset_y,
+            window_offset_x, window_offset_y, frameplayer.latched_frame.width,
+            frameplayer.latched_frame.height, window_width, window_height);
+    endtask
+
+    always @(posedge clk30) begin
+        cadence_cycle = cadence_cycle + 1;
+        if (!vsync && vsync_q) begin
+            cadence_field = cadence_field + 1;
+            cadence_record("field");
+        end
+        if (!vblank && vblank_q1) cadence_record("scan");
+        if (reset_dsp_enabled || clear_fifo) begin
+            if (!cadence_reset_q) cadence_record("reset");
+        end else begin
+            if (playback_active != cadence_active_q) cadence_record("active");
+            if (frame_period_tick) cadence_record("tick");
+            if (latch_frame_for_display) begin
+                cadence_picture = cadence_picture + 1;
+                cadence_y = for_display.y_adr;
+                cadence_timecode = for_display.timecode;
+                cadence_status = for_display.video_status;
+                cadence_record("select");
+            end
+            if (event_picture_starts_display) cadence_record("present");
+            if (event_buffer_underflow) cadence_record("underflow");
+        end
+        cadence_reset_q  = reset_dsp_enabled || clear_fifo;
+        cadence_active_q = playback_active;
+    end
+`endif
 endmodule

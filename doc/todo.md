@@ -7,8 +7,6 @@
 * Add support for an emulated Peacekeeper Revolver Light Gun
 * Regression of "Historia del Arte Español" (working in DVC rc2)
     * Blank video?
-* Fix Christmas Crisis bonus ride
-    * Might still stutter. Analysis required.
 * "Mutant Rampage - Bodyslam" has a tendency to freeze?
 * "The Last Bounty Hunter", "Drug Wars", "Mad Dog 2", "Who Shot Johnny Rock?" have regressions (works in rc2)?
 * "Crime Patrol" has video glitches?

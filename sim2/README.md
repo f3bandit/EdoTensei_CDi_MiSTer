@@ -169,4 +169,11 @@ The same but for timing
 
 ![SIL Gantt Diagram](../doc/sil/sil-gantt.svg)
 
+2 tests are currently expected to fail:
 
+`addams_family_crazypause` will fail as it does on real hardware. But it fails much faster on MiSTer for yet unknown reasons.
+
+`custom_lost_ride_with_pause_finish` will fail because the game stutters after resuming. Real hardware behaves like this as well
+and the issue is difficult to diagnose, because a real CD-i struggles too keep this up without handling the error condition by
+restarting the game loop. On the MiSTer the stutter will eventually disappear but synchronization might never be restored.
+I'm unsure if this can be ever resolved. The game itself is broken I fear...

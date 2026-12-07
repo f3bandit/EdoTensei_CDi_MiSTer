@@ -1,64 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="624">
 <rect width="100%" height="100%" fill="white"/>
 <text x="12" y="20" font-family="sans-serif" font-size="16">SIL run timeline</text>
-<line x1="370.0" y1="36" x2="370.0" y2="504" stroke="#d1d5db"/>
+<line x1="370.0" y1="36" x2="370.0" y2="616" stroke="#d1d5db"/>
 <text x="370.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">0.0s</text>
-<line x1="530.0" y1="36" x2="530.0" y2="504" stroke="#d1d5db"/>
-<text x="530.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">922.4s</text>
-<line x1="690.0" y1="36" x2="690.0" y2="504" stroke="#d1d5db"/>
-<text x="690.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">1844.7s</text>
-<line x1="850.0" y1="36" x2="850.0" y2="504" stroke="#d1d5db"/>
-<text x="850.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">2767.1s</text>
-<line x1="1010.0" y1="36" x2="1010.0" y2="504" stroke="#d1d5db"/>
-<text x="1010.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">3689.5s</text>
-<line x1="1170.0" y1="36" x2="1170.0" y2="504" stroke="#d1d5db"/>
-<text x="1170.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">4611.8s</text>
+<line x1="530.0" y1="36" x2="530.0" y2="616" stroke="#d1d5db"/>
+<text x="530.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">892.6s</text>
+<line x1="690.0" y1="36" x2="690.0" y2="616" stroke="#d1d5db"/>
+<text x="690.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">1785.2s</text>
+<line x1="850.0" y1="36" x2="850.0" y2="616" stroke="#d1d5db"/>
+<text x="850.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">2677.8s</text>
+<line x1="1010.0" y1="36" x2="1010.0" y2="616" stroke="#d1d5db"/>
+<text x="1010.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">3570.4s</text>
+<line x1="1170.0" y1="36" x2="1170.0" y2="616" stroke="#d1d5db"/>
+<text x="1170.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="11">4463.0s</text>
 <text x="12" y="60" font-family="sans-serif" font-size="12">Machine 0 · Job 0: boot_save_state_ready</text>
-<rect x="370.0" y="44" width="15.8" height="18" rx="3" fill="#86efac"/>
-<text x="390.8" y="58" font-family="sans-serif" font-size="11">91.24s</text>
+<rect x="370.0" y="44" width="16.0" height="18" rx="3" fill="#86efac"/>
+<text x="391.0" y="58" font-family="sans-serif" font-size="11">89.01s</text>
 <text x="12" y="88" font-family="sans-serif" font-size="12">Machine 7 · Job 7: sil_test_movingwindow2</text>
-<rect x="385.8" y="72" width="340.7" height="18" rx="3" fill="#86efac"/>
-<text x="731.5" y="86" font-family="sans-serif" font-size="11">1963.87s</text>
+<rect x="386.0" y="72" width="328.8" height="18" rx="3" fill="#86efac"/>
+<text x="719.8" y="86" font-family="sans-serif" font-size="11">1834.31s</text>
 <text x="12" y="116" font-family="sans-serif" font-size="12">Machine 6 · Job 6: sil_test_movingwindow1</text>
-<rect x="385.8" y="100" width="339.8" height="18" rx="3" fill="#86efac"/>
-<text x="730.6" y="114" font-family="sans-serif" font-size="11">1958.68s</text>
+<rect x="386.0" y="100" width="332.4" height="18" rx="3" fill="#86efac"/>
+<text x="723.4" y="114" font-family="sans-serif" font-size="11">1854.64s</text>
 <text x="12" y="144" font-family="sans-serif" font-size="12">Machine 5 · Job 5: sil_test_flying_mattes</text>
-<rect x="385.8" y="128" width="270.7" height="18" rx="3" fill="#86efac"/>
-<text x="661.6" y="142" font-family="sans-serif" font-size="11">1560.74s</text>
-<text x="12" y="172" font-family="sans-serif" font-size="12">Machine 3 · Job 3: secret_of_nimh_alt</text>
-<rect x="385.9" y="156" width="430.2" height="18" rx="3" fill="#86efac"/>
-<text x="821.0" y="170" font-family="sans-serif" font-size="11">2479.82s</text>
-<text x="12" y="200" font-family="sans-serif" font-size="12">Machine 1 · Job 1: custom_lost_ride_game_reached</text>
-<rect x="385.9" y="184" width="601.0" height="18" rx="3" fill="#86efac"/>
-<text x="991.9" y="198" font-family="sans-serif" font-size="11">3464.80s</text>
-<text x="12" y="228" font-family="sans-serif" font-size="12">Machine 2 · Job 2: addams_family_pbc_reached</text>
-<rect x="385.9" y="212" width="118.0" height="18" rx="3" fill="#86efac"/>
-<text x="508.9" y="226" font-family="sans-serif" font-size="11">680.15s</text>
-<text x="12" y="256" font-family="sans-serif" font-size="12">Machine 4 · Job 4: secret_of_nimh</text>
-<rect x="385.9" y="240" width="784.1" height="18" rx="3" fill="#86efac"/>
-<text x="1175.0" y="254" font-family="sans-serif" font-size="11">4520.16s</text>
-<text x="12" y="284" font-family="sans-serif" font-size="12">Machine 11 · Job 11: addams_family_slowmotion_reached</text>
-<rect x="503.9" y="268" width="50.9" height="18" rx="3" fill="#86efac"/>
-<text x="559.8" y="282" font-family="sans-serif" font-size="11">293.43s</text>
-<text x="12" y="312" font-family="sans-serif" font-size="12">Machine 10 · Job 10: addams_family_crazypause</text>
-<rect x="503.9" y="296" width="564.9" height="18" rx="3" fill="#86efac"/>
-<text x="1073.8" y="310" font-family="sans-serif" font-size="11">3256.40s</text>
-<text x="12" y="340" font-family="sans-serif" font-size="12">Machine 8 · Job 8: addams_family_seek</text>
-<rect x="503.9" y="324" width="140.6" height="18" rx="3" fill="#86efac"/>
-<text x="649.5" y="338" font-family="sans-serif" font-size="11">810.38s</text>
-<text x="12" y="368" font-family="sans-serif" font-size="12">Machine 9 · Job 9: check_addams_family_pause_resume</text>
-<rect x="503.9" y="352" width="296.9" height="18" rx="3" fill="#86efac"/>
-<text x="805.9" y="366" font-family="sans-serif" font-size="11">1711.80s</text>
-<text x="12" y="396" font-family="sans-serif" font-size="12">Machine 12 · Job 12: addams_family_resume_from_slow_motion</text>
-<rect x="554.8" y="380" width="345.6" height="18" rx="3" fill="#86efac"/>
-<text x="905.4" y="394" font-family="sans-serif" font-size="11">1992.21s</text>
-<text x="12" y="424" font-family="sans-serif" font-size="12">Machine 0 · Job 13: addams_family_freeze_frame_and_resume</text>
-<rect x="554.8" y="408" width="214.9" height="18" rx="3" fill="#86efac"/>
-<text x="774.7" y="422" font-family="sans-serif" font-size="11">1238.82s</text>
-<text x="12" y="452" font-family="sans-serif" font-size="12">Machine 11 · Job 15: custom_lost_ride_with_pause_finish</text>
-<rect x="986.9" y="436" width="172.1" height="18" rx="3" fill="#86efac"/>
-<text x="1164.0" y="450" font-family="sans-serif" font-size="11">991.87s</text>
-<text x="12" y="480" font-family="sans-serif" font-size="12">Machine 2 · Job 14: custom_lost_ride_no_pause_finish</text>
-<rect x="986.9" y="464" width="158.6" height="18" rx="3" fill="#86efac"/>
-<text x="1150.5" y="478" font-family="sans-serif" font-size="11">914.21s</text>
+<rect x="386.0" y="128" width="273.8" height="18" rx="3" fill="#86efac"/>
+<text x="664.8" y="142" font-family="sans-serif" font-size="11">1527.37s</text>
+<text x="12" y="172" font-family="sans-serif" font-size="12">Machine 11 · Job 11: sil_test_audio_video_sync</text>
+<rect x="386.0" y="156" width="218.9" height="18" rx="3" fill="#86efac"/>
+<text x="609.8" y="170" font-family="sans-serif" font-size="11">1221.01s</text>
+<text x="12" y="200" font-family="sans-serif" font-size="12">Machine 10 · Job 10: sil_test_uncover_alltabs</text>
+<rect x="386.0" y="184" width="121.3" height="18" rx="3" fill="#86efac"/>
+<text x="512.3" y="198" font-family="sans-serif" font-size="11">676.69s</text>
+<text x="12" y="228" font-family="sans-serif" font-size="12">Machine 8 · Job 8: sil_test_uncover_normal</text>
+<rect x="386.0" y="212" width="142.6" height="18" rx="3" fill="#86efac"/>
+<text x="533.6" y="226" font-family="sans-serif" font-size="11">795.51s</text>
+<text x="12" y="256" font-family="sans-serif" font-size="12">Machine 9 · Job 9: sil_test_uncover_single</text>
+<rect x="386.0" y="240" width="153.8" height="18" rx="3" fill="#86efac"/>
+<text x="544.7" y="254" font-family="sans-serif" font-size="11">857.76s</text>
+<text x="12" y="284" font-family="sans-serif" font-size="12">Machine 3 · Job 3: secret_of_nimh_alt</text>
+<rect x="386.0" y="268" width="437.0" height="18" rx="3" fill="#86efac"/>
+<text x="828.0" y="282" font-family="sans-serif" font-size="11">2437.65s</text>
+<text x="12" y="312" font-family="sans-serif" font-size="12">Machine 4 · Job 4: secret_of_nimh</text>
+<rect x="386.1" y="296" width="783.9" height="18" rx="3" fill="#86efac"/>
+<text x="1175.0" y="310" font-family="sans-serif" font-size="11">4373.41s</text>
+<text x="12" y="340" font-family="sans-serif" font-size="12">Machine 1 · Job 1: custom_lost_ride_game_reached</text>
+<rect x="386.1" y="324" width="607.0" height="18" rx="3" fill="#86efac"/>
+<text x="998.1" y="338" font-family="sans-serif" font-size="11">3386.49s</text>
+<text x="12" y="368" font-family="sans-serif" font-size="12">Machine 2 · Job 2: addams_family_pbc_reached</text>
+<rect x="386.1" y="352" width="143.5" height="18" rx="3" fill="#86efac"/>
+<text x="534.6" y="366" font-family="sans-serif" font-size="11">800.62s</text>
+<text x="12" y="396" font-family="sans-serif" font-size="12">Machine 10 · Job 14: addams_family_crazypause</text>
+<rect x="529.6" y="380" width="602.4" height="18" rx="3" fill="#fca5a5"/>
+<text x="1137.0" y="394" font-family="sans-serif" font-size="11">3360.47s</text>
+<text x="12" y="424" font-family="sans-serif" font-size="12">Machine 12 · Job 12: addams_family_seek</text>
+<rect x="529.6" y="408" width="117.6" height="18" rx="3" fill="#86efac"/>
+<text x="652.2" y="422" font-family="sans-serif" font-size="11">656.20s</text>
+<text x="12" y="452" font-family="sans-serif" font-size="12">Machine 0 · Job 13: check_addams_family_pause_resume</text>
+<rect x="529.6" y="436" width="271.7" height="18" rx="3" fill="#86efac"/>
+<text x="806.3" y="450" font-family="sans-serif" font-size="11">1515.79s</text>
+<text x="12" y="480" font-family="sans-serif" font-size="12">Machine 8 · Job 15: addams_family_slowmotion_reached</text>
+<rect x="529.6" y="464" width="49.8" height="18" rx="3" fill="#86efac"/>
+<text x="584.4" y="478" font-family="sans-serif" font-size="11">277.70s</text>
+<text x="12" y="508" font-family="sans-serif" font-size="12">Machine 9 · Job 17: addams_family_freeze_frame_and_resume</text>
+<rect x="579.4" y="492" width="177.6" height="18" rx="3" fill="#86efac"/>
+<text x="762.0" y="506" font-family="sans-serif" font-size="11">990.89s</text>
+<text x="12" y="536" font-family="sans-serif" font-size="12">Machine 2 · Job 16: addams_family_resume_from_slow_motion</text>
+<rect x="579.4" y="520" width="341.7" height="18" rx="3" fill="#86efac"/>
+<text x="926.2" y="534" font-family="sans-serif" font-size="11">1906.49s</text>
+<text x="12" y="564" font-family="sans-serif" font-size="12">Machine 11 · Job 19: custom_lost_ride_with_pause_finish</text>
+<rect x="993.2" y="548" width="171.7" height="18" rx="3" fill="#fca5a5"/>
+<text x="1169.9" y="562" font-family="sans-serif" font-size="11">957.83s</text>
+<text x="12" y="592" font-family="sans-serif" font-size="12">Machine 8 · Job 18: custom_lost_ride_no_pause_finish</text>
+<rect x="993.2" y="576" width="156.7" height="18" rx="3" fill="#86efac"/>
+<text x="1154.9" y="590" font-family="sans-serif" font-size="11">874.45s</text>
 </svg>
